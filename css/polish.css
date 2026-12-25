@@ -1,0 +1,61 @@
+/* Polish: text dark enough to read, one primary and one secondary button, headings sized by
+ * level, service cards that lead to their own pages, and a photograph beside the differentials.
+ * Loaded last on the home page; remove its <link> to go back. */
+
+/* ---------- 1. Contrast: body text in near-ink, small labels in a darker grey ---------- */
+.advantages-list p, .service-card-copy p, .coverage-details p, #coverageDetailText, .partners-strip li { color: #3b4b53; }
+.service-category, .advantage-label, .coverage-detail-label, .gallery-category { color: #55626b; }
+.quote-person-role { color: var(--c-b9cdd2); }
+.sectors-grid li > div { background: linear-gradient(rgba(7, 26, 32, 0), rgba(7, 26, 32, .8) 40%, rgba(7, 26, 32, .95)); }
+.sectors-grid p { color: #e8eff2; }
+
+/* ---------- 2. Buttons: orange solid is the main action, an outline is the second ---------- */
+.btn, .header-quote, .coverage-quote, .quote-submit, .resource-download, .container-sales-whatsapp,
+.btn-ghost, .container-preview-trigger, .quote-direct, .directions-link, [data-showcase-replay] {
+  min-height: 52px; padding-top: 10px; padding-bottom: 10px; border-radius: 10px; font-size: 16px; box-shadow: none;
+}
+.btn-primary, .header-quote, .coverage-quote, .quote-submit, .resource-download, .container-sales-whatsapp {
+  border: 2px solid transparent; background: var(--orange); color: var(--navy-deep); font-weight: 700;
+}
+.btn-primary:hover, .header-quote:hover, .coverage-quote:hover, .quote-submit:hover,
+.resource-download:hover, .container-sales-whatsapp:hover { background: var(--orange-dark); box-shadow: none; }
+/* Outline on dark grounds */
+.btn-ghost, .hero-ctas .btn-ghost, .container-preview-trigger, .quote-person .quote-direct {
+  border: 2px solid rgba(255, 255, 255, .6); background: transparent; color: var(--white); font-weight: 600;
+}
+.btn-ghost:hover, .container-preview-trigger:hover, .quote-direct:hover { border-color: var(--white); background: rgba(255, 255, 255, .08); }
+/* Outline on light grounds */
+.directions-link, .showcase-toolbar [data-showcase-replay] { border: 2px solid var(--navy); background: transparent; color: var(--navy); font-weight: 600; }
+.directions-link:hover, .showcase-toolbar [data-showcase-replay]:hover { background: var(--navy); color: var(--white); }
+
+/* ---------- 3. Service cards: the whole card opens the service page ---------- */
+.service-more {
+  display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; min-height: 52px; margin-top: auto;
+  padding: 0 20px; border: 2px solid var(--navy); border-radius: 10px; color: var(--navy);
+  font-size: 16px; font-weight: 600; line-height: 1.2; transition: background-color .18s ease, color .18s ease;
+}
+.service-more svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .18s ease; }
+.service-card:hover .service-more { background: var(--navy); color: var(--white); }
+.service-card:hover .service-more svg { translate: 3px 0; }
+.service-card:has(.service-card-link:focus-visible) { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- 4. Differentials: heading with a photograph under it ---------- */
+.advantages-intro { display: grid; gap: 32px; align-content: start; }
+.advantages-intro .section-title { margin: 0; max-width: 14ch; }
+.advantages-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 10px; }
+.advantages-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 980px) {
+  .advantages-intro { gap: 20px; }
+  .advantages-intro .section-title { max-width: none; }
+  .advantages-photo { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- 5. Headings by level: h1 > h2 > h3, figures no bigger than a section heading ---------- */
+.service-card h3 { font-size: clamp(21px, 1.7vw, 26px); }
+.closing-band h2 { font-size: clamp(28px, 2.67vw, 38px); line-height: 1.08; }
+.stat-number { font-size: clamp(30px, 2.6vw, 38px); }
+.sectors-grid h3 { font-size: clamp(20px, 1.8vw, 26px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .service-more, .service-more svg { transition: none; }
+}
