@@ -1,0 +1,35 @@
+/* First screen: the hero and the numbers band end together at the fold, and on phones the
+ * hero photograph shows through instead of sitting under an almost solid scrim.
+ * Loaded last on the home page; remove its <link> to go back. */
+
+/* ---------- Desktop: hero + numbers = one screen under the sticky header ---------- */
+@media (min-width: 1200px) {
+  .hero { min-height: max(520px, calc(100svh - 88px - 140px)); }
+  .hero-content { padding-top: 48px; padding-bottom: 48px; }
+  .hero-title { font-size: clamp(46px, 4vw, 70px); }
+  .stats-band { padding: 22px 0 24px; }
+}
+
+/* ---------- Tablets ---------- */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .hero { min-height: max(480px, calc(100svh - var(--header-h) - 150px)); }
+}
+
+/* ---------- Phones: visible photograph, compact numbers ---------- */
+@media (max-width: 760px) {
+  .hero-slide img { object-position: 68% center; }
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, var(--navy-deep-a35) 0%, var(--navy-deep-a65) 34%, var(--navy-deep-a84) 72%, var(--navy-deep-a95) 100%);
+  }
+  .hero-title, .hero-sub { text-shadow: 0 1px 18px var(--navy-deep-a65); }
+  .hero-content { padding-top: 32px; padding-bottom: 32px; }
+  .hero .hero-eyebrow { margin-bottom: 16px; }
+  .hero-title { margin-bottom: 16px; }
+  .hero-sub { margin-bottom: 22px; }
+
+  .stats-band { padding: 16px 0 18px; }
+  .stats-grid { gap: 14px 16px; }
+  .stat-number { font-size: 32px; line-height: 1.05; }
+  .stat-label { font-size: 13px; line-height: 1.35; }
+}

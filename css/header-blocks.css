@@ -3,31 +3,35 @@
  * up-right arrow, and a full-height menu that slides in from the right on phones.
  * Loaded after refresh.css and theme-amber.css; remove its <link> to go back. */
 
-/* ---------- Desktop: solid menu blocks ---------- */
+/* ---------- Desktop: quiet text links, the quote button is the one solid block ---------- */
 @media (min-width: 1200px) {
-  .site-header { background: rgba(255, 255, 255, .72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 0; }
-  .header-inner { height: 92px; gap: 16px; }
-  .brand { height: 64px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
-  .brand-logo { height: 54px; }
-  .main-nav { gap: 6px; }
+  .site-header { background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .header-inner { height: 88px; gap: 16px; }
+  .brand { height: 72px; padding: 0; border: 0; background: transparent; }
+  .brand-logo { height: 64px; }
+  .main-nav { gap: 2px; }
   .main-nav > a, .main-nav .services-nav-toggle {
-    min-height: 0; height: 56px; padding: 0 22px; border-radius: 10px;
-    background: var(--navy); color: var(--white); font-size: 17px; font-weight: 600;
-    transition: background-color .2s ease, transform .15s ease;
+    position: relative; min-height: 0; height: 48px; padding: 0 16px; border-radius: 8px;
+    background: transparent; color: var(--navy); font-size: 16px; font-weight: 600;
+    transition: background-color .15s ease, color .15s ease;
   }
-  .main-nav > a::after, .main-nav .services-nav-toggle::after { display: none; }
-  .main-nav > a:hover, .main-nav .services-nav-toggle:hover { background: #1d4c5a; }
-  .main-nav > a:active, .main-nav .services-nav-toggle:active { transform: translateY(1px); }
+  .main-nav > a::after, .main-nav .services-nav-toggle::after {
+    content: ""; display: block; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px;
+    background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  .main-nav > a:hover, .main-nav .services-nav-toggle:hover { background: var(--surface, #f2f5f6); }
+  .main-nav > a:hover::after, .main-nav > a.is-current::after, .main-nav .services-nav-toggle.is-current::after { transform: scaleX(1); }
   .main-nav > a.is-current, .main-nav .services-nav-toggle.is-current,
-  .main-nav .services-nav-toggle[aria-expanded="true"] { background: var(--orange); color: var(--navy-deep); }
+  .main-nav .services-nav-toggle[aria-expanded="true"] { background: transparent; color: var(--navy-deep); }
   .main-nav > a:focus-visible, .main-nav .services-nav-toggle:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-  .header-quote { height: 56px; min-height: 0; margin-left: 10px; padding: 0 22px; gap: 10px; border-radius: 10px; font-size: 17px; }
+  .header-quote { height: 52px; min-height: 0; margin-left: 14px; padding: 0 22px; gap: 10px; border-radius: 10px; font-size: 16px; }
   .header-quote svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
   .header-quote:hover svg { transform: translate(2px, -2px); }
 }
 @media (min-width: 1200px) and (max-width: 1439px) {
-  .main-nav > a, .main-nav .services-nav-toggle { padding: 0 16px; font-size: 16px; }
-  .header-quote { padding: 0 18px; font-size: 16px; }
+  .main-nav > a, .main-nav .services-nav-toggle { padding: 0 12px; font-size: 15px; }
+  .main-nav > a::after, .main-nav .services-nav-toggle::after { left: 12px; right: 12px; }
+  .header-quote { padding: 0 18px; font-size: 15px; }
 }
 
 /* ---------- Phones: full-height sheet from the right ---------- */
