@@ -239,3 +239,18 @@ main picture img { filter: saturate(.92) contrast(1.04); }
   .service-card-copy .service-more { margin-top: 20px; }
 }
 .coverage-actions { gap: 16px; }
+
+/* ---------- 27. Terminal facts, reply time ---------- */
+.terminal-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px 24px; margin: 28px 0; }
+.terminal-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.terminal-facts dt { color: var(--c-cbdde2); font-size: 14px; line-height: 1.4; }
+.terminal-facts dd { margin: 0; color: var(--white); font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.quote-reply { margin: 16px 0 0; color: var(--c-d2e1e5); font-size: 16px; line-height: 1.6; }
+.quote-reply strong { color: var(--white); }
+@media (max-width: 480px) { .terminal-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The extra line must not make the panel taller than the form beside it. */
+.quote-reply { grid-column: 1; }
+@media (min-width: 981px) {
+  .quote-intro .quote-reply { margin-top: 6px; }
+  .quote-intro .quote-person { margin-top: 18px; padding: 16px 24px 18px; }
+}
