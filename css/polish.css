@@ -578,3 +578,6 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 /* ---------- 51. Six sectors: three by two on desktops, wide photos so both rows stay on screen ---------- */
 @media (min-width: 641px) { .sectors-grid picture { aspect-ratio: 16 / 9; } }
 @media (min-width: 981px) { .sectors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The cards carry only the sector's name. */
+.sectors-grid li > div { padding: 15px 20px 16px; }
+.sectors-grid li h3 { margin: 0; }
