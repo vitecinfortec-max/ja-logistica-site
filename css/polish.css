@@ -130,3 +130,31 @@
 /* Dark top of the page: a light ring reads there */
 .service-page .service-hero, .service-page .service-intro { --focus-ring: var(--c-ffcb90); }
 .service-page .service-photo-hero figcaption { color: var(--c-b9cdd2); }
+
+/* ---------- 11. Header logo: horizontal lockup, so the tagline can be read ---------- */
+.site-header .brand { height: auto; }
+.site-header .brand-logo { width: auto; height: 56px; }
+@media (max-width: 1199px) { .site-header .brand-logo { height: 42px; } }
+@media (max-width: 420px) { .site-header .brand-logo { height: 36px; } }
+
+/* ---------- 12. Client logos: one size, one tone; colour comes back on hover ---------- */
+.client-logo img, .clients-carousel.is-ready .client-logo img {
+  width: auto; height: auto; max-width: 74%; max-height: 58px;
+  filter: grayscale(1) contrast(1.3); opacity: .9; mix-blend-mode: multiply;
+  transition: filter .2s ease, opacity .2s ease;
+}
+.client-logo:hover img { filter: none; opacity: 1; }
+/* Optical corrections: a square mark needs more height, a solid badge less */
+.client-logo img[alt="Norsal"] { max-height: 66px; }
+.client-logo img[alt="Ourofertil"], .client-logo img[alt*="Caru"], .client-logo img[alt*="Rejuntamix"] { max-height: 50px; }
+.client-logo img[alt*="Lotus"] { max-height: 64px; }
+
+/* ---------- 13. One orange button per screen: the coverage map links to the quote quietly ---------- */
+.coverage-actions .coverage-quote {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--navy); font-size: 16px; font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.coverage-actions .coverage-quote:hover { background: transparent; color: var(--orange-dark); }
+.coverage-actions .coverage-quote svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: translate .18s ease; }
+.coverage-actions .coverage-quote:hover svg { translate: 3px 0; }

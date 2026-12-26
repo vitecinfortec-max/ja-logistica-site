@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const write = (file, content) => fs.writeFileSync(path.join(root, file), content);
 require('./build-services-menu.js')();
-require('./build-operations.js')();
+// build-operations.js filled the home gallery's operation details; the gallery was removed, so it no longer runs.
 const home = read('index.html');
 const services = JSON.parse(read('data/services.json'));
 const origin = 'https://www.jalogisticas.com';
@@ -25,7 +25,9 @@ function rebase(html) {
 const sharedHeader = rebase(extract(/<a class="skip-link"[\s\S]*?<\/header>/, 'cabeçalho'))
   .replace('href="#topo" class="brand"', 'href="/" class="brand"');
 const sharedFooter = rebase(extract(/<footer class="site-footer">[\s\S]*?<\/footer>/, 'rodapé'));
-const sharedActions = rebase(home.slice(home.indexOf('</footer>') + 9, home.indexOf('<dialog id="galleryDialog"')));
+// Floating WhatsApp button and the phone action bar: from the footer's end to the end of the bar.
+const sharedActions = rebase((home.slice(home.indexOf('</footer>') + 9).match(/^[\s\S]*?<nav class="mobile-actionbar[\s\S]*?<\/nav>\n?/) || [''])[0]);
+if (!sharedActions.includes('mobile-actionbar')) throw new Error('Barra de ações não encontrada na página inicial');
 const sharedContainerSales = rebase(extract(/<div class="container-offer">[\s\S]*?<div class="container-offer-contact">[\s\S]*?<\/div>\s*<\/div>/, 'venda de contêineres'));
 const sharedMainScript = rebase(extract(/<script src="js\/main\.js[^"]*"[^>]*><\/script>/, 'script principal'));
 function picture(photo, eager = false) {
