@@ -282,7 +282,7 @@ main picture img { filter: saturate(.92) contrast(1.04); }
 }
 
 /* ---------- 32. Client logos: one slow, endless strip ---------- */
-/* Set per logo in the HTML, by optical weight: --h height in px at desktop size, --b brightness of the grey, --o opacity. */
+/* Set per logo in the HTML, by optical weight: --h height in px at desktop size. Logos keep their own colours. */
 .logo-strip {
   --gap: 64px; --k: 1; --fade: 96px;
   overflow: hidden; padding: 8px 0;
@@ -295,10 +295,8 @@ main picture img { filter: saturate(.92) contrast(1.04); }
 .logo-strip-list li { flex: none; margin: 0; padding: 0; }
 .logo-strip-list img {
   display: block; width: auto; max-width: none; height: calc(var(--h) * var(--k) * 1px);
-  filter: grayscale(1) brightness(var(--b, 1)); opacity: var(--o, .8); transition: filter .3s ease, opacity .3s ease;
 }
-.logo-strip-list .is-redondo img { aspect-ratio: 1; border-radius: 50%; object-fit: cover; filter: saturate(.75); opacity: .92; }
-.logo-strip-list li:hover img { filter: none; opacity: 1; }
+.logo-strip-list .is-redondo img { aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .logo-strip:hover .logo-strip-track, .logo-strip:focus-within .logo-strip-track { animation-play-state: paused; }
 /* The mask would hide an outer ring, so the focus mark is the title's underline. */
 .logo-strip:focus { outline: none; }
