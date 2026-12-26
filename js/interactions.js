@@ -330,15 +330,21 @@
 })();
 
 /* One orange button per screen. While the hero's own button is in view the header shows a plain link and the
-   floating WhatsApp waits; beside the quote form and the container sales button the header one is an outline. */
+   floating WhatsApp waits until the hero is gone and again while the quote form is on screen; beside the quote form and the container sales button the header one is an outline. */
 (function () {
   'use strict';
   var root = document.documentElement;
   var heroButton = document.querySelector('.hero-ctas .btn-primary');
-  if (!heroButton || !('IntersectionObserver' in window)) { root.classList.remove('hero-cta-visible'); return; }
+  if (!heroButton || !('IntersectionObserver' in window)) { root.classList.remove('hero-cta-visible', 'whatsapp-wait'); return; }
   new IntersectionObserver(function (entries) {
     root.classList.toggle('hero-cta-visible', entries[entries.length - 1].isIntersecting);
   }).observe(heroButton);
+  var holding = new Set([document.querySelector('.hero')]);
+  var waiting = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { holding[entry.isIntersecting ? 'add' : 'delete'](entry.target); });
+    root.classList.toggle('whatsapp-wait', holding.size > 0);
+  }, { rootMargin: '-90px 0px 0px 0px' });
+  document.querySelectorAll('.hero, #quoteForm').forEach(function (element) { waiting.observe(element); });
   var visible = new Set();
   var sections = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) { visible[entry.isIntersecting ? 'add' : 'delete'](entry.target); });

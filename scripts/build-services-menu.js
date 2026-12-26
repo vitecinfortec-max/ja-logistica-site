@@ -6,10 +6,10 @@ const arrow='<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path
 function buildServicesMenu(){
   const services=JSON.parse(fs.readFileSync(path.join(root,'data/services.json'),'utf8'));
   const cards=services.map(service=>{
-    const photo='/assets/img/'+service.hero.file+'-640.webp';
+    const photo='/assets/img/'+service.hero.file+'.jpg';
     if(!service.navigationSummary||!fs.existsSync(path.join(root,photo)))throw Error('Navigation data or image missing: '+service.slug);
     const page='/servicos/'+service.slug,quote='/?servico='+encodeURIComponent(service.slug)+'#cotacao';
-    return '<li class="services-menu-card"><a class="services-menu-link" href="'+page+'"><img src="'+photo+'" alt="" width="640" height="'+Math.round(640*service.hero.height/service.hero.width)+'" loading="lazy" decoding="async"><div class="services-menu-copy"><h3>'+escape(service.name)+'</h3><p>'+escape(service.navigationSummary)+'</p><span class="services-menu-discover">Conhecer serviço '+arrow+'</span></div></a><a class="services-menu-quote" href="'+quote+'" data-nav-service="'+escape(service.name)+'" aria-label="Solicitar cotação: '+escape(service.name)+'">Solicitar cotação '+arrow+'</a></li>';
+    return '<li class="services-menu-card"><a class="services-menu-link" href="'+page+'"><img src="'+photo+'" alt="" sizes="(min-width: 1200px) 300px, 45vw" width="640" height="'+Math.round(640*service.hero.height/service.hero.width)+'" loading="lazy" decoding="async"><div class="services-menu-copy"><h3>'+escape(service.name)+'</h3><p>'+escape(service.navigationSummary)+'</p><span class="services-menu-discover">Conhecer serviço '+arrow+'</span></div></a><a class="services-menu-quote" href="'+quote+'" data-nav-service="'+escape(service.name)+'" aria-label="Solicitar cotação: '+escape(service.name)+'">Solicitar cotação '+arrow+'</a></li>';
   }).join('\n            ');
   const html='<div class="services-nav">\n'+
     '        <a href="#servicos" class="services-nav-fallback">Serviços</a>\n'+

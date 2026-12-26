@@ -1,6 +1,6 @@
 # Páginas de serviços
 
-O site é estático e publicado pela Vercel. Os arquivos HTML gerados ficam versionados; não é necessário instalar dependências nem configurar um build na hospedagem.
+O site é estático e publicado pela Vercel. Os arquivos HTML de origem ficam versionados. A cada envio, a Vercel executa `npm run build` (`scripts/build-site.js`) e publica só a pasta `dist/`.
 
 ## Atualização
 
@@ -20,7 +20,7 @@ As URLs públicas não têm extensão nem barra final, conforme `vercel.json`. O
 
 A cotação abre `/?servico=<slug>#cotacao`. Os quatro slugs aceitos são mapeados para as opções do formulário em `js/interactions.js`; qualquer slug desconhecido é ignorado. Ao cadastrar outro serviço, atualize esse mapeamento e as opções do formulário.
 
-As fotos existentes são usadas em JPEG e WebP responsivo, sem alteração da proporção. Os contatos e as áreas de atendimento devem refletir apenas dados confirmados pela empresa.
+As fotos entram só como JPG; o build gera os tamanhos em AVIF e WebP, sem alteração da proporção. Os contatos e as áreas de atendimento devem refletir apenas dados confirmados pela empresa.
 
 ## Sugestões de cidades na cotação
 
@@ -100,3 +100,15 @@ O gerador também cria `404.html`, com o cabeçalho e o rodapé do site e `noind
 A home publica um `@graph` com `LocalBusiness` (endereço, coordenadas, horários, área atendida) e `FAQPage` montado a partir das perguntas da página. As páginas de serviço reaproveitam a empresa desse grafo e acrescentam `Service`, `BreadcrumbList` e `FAQPage` com as perguntas de `data/services.json`. Ao mudar horários ou perguntas, atualize o JSON-LD da home e execute o gerador.
 
 As informações a pedir ao cliente (frota, credenciais, rotas, depoimentos, Perfil da Empresa no Google, Search Console) estão em [docs/pedido-dados-cliente.md](docs/pedido-dados-cliente.md).
+
+## Fotos, logos e peso da página
+
+Para incluir uma foto, salve o JPG original em `assets/img` e use no HTML:
+
+```html
+<picture><img src="assets/img/nome.jpg" alt="Descrição da foto" sizes="(min-width: 981px) 31vw, 100vw"></picture>
+```
+
+`sizes` informa a largura em que a foto aparece. O build gera as versões em AVIF e WebP, completa largura, altura e carregamento adiado, junta e reduz o CSS e o JavaScript e coloca um código do conteúdo no nome de cada arquivo em `/static/`, que por isso fica um ano em cache.
+
+Para testar o resultado: `npm install`, `npm run build` e abra a pasta `dist` em um servidor local. A fonte Outfit (licença SIL OFL 1.1) fica em `assets/fonts`.

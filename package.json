@@ -1,0 +1,12 @@
+{
+  "name": "ja-logistica-site",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-service-pages.js && node scripts/build-site.js"
+  },
+  "dependencies": {
+    "beasties": "0.5.7",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
+  }
+}

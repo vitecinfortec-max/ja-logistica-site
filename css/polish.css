@@ -499,7 +499,7 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 .hero-cta-visible .site-header .header-quote:hover { background: transparent; color: var(--navy); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .whatsapp-float { width: 48px; height: 48px; transition: opacity .2s ease, visibility .2s, transform .2s ease; }
 .whatsapp-float svg { width: 25px; height: 25px; }
-.hero-cta-visible .whatsapp-float { opacity: 0; visibility: hidden; }
+.whatsapp-wait .whatsapp-float { opacity: 0; visibility: hidden; }
 
 /* ---------- 46. Service pages: text follows the screen, questions beside the contact ---------- */
 @media (min-width: 1500px) {
@@ -581,3 +581,25 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 /* The cards carry only the sector's name. */
 .sectors-grid li > div { padding: 15px 20px 16px; }
 .sectors-grid li h3 { margin: 0; }
+
+/* ---------- 52. Partners across the full width, quote panel with its three steps ---------- */
+.advantages-section .partners-strip { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.partners-strip li { align-content: start; }
+.partners-strip li strong { display: block; color: var(--navy); font-weight: 600; line-height: 1.4; }
+.partners-strip li p { margin: 4px 0 0; color: #3b4b53; font-size: inherit; line-height: 1.5; }
+@media (min-width: 981px) { .partners-strip ul { gap: 24px calc(32 * var(--u)); } }
+.quote-how { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: quote-how; color: var(--white); font-size: 16px; line-height: 1.4; }
+.quote-how li { display: flex; align-items: center; gap: 12px; counter-increment: quote-how; }
+.quote-how li::before { content: counter(quote-how); display: grid; flex: none; place-items: center; width: 28px; height: 28px; border: 1px solid var(--orange); border-radius: 50%; color: var(--white); font-size: 14px; font-weight: 600; }
+.quote-intro .quote-how + .quote-reply { margin-top: 20px; }
+@media (min-width: 901px) {
+  .quote-how { font-size: calc(16 * var(--t)); }
+  /* Spare height is shared between the groups instead of opening one hole above the contact. */
+  .quote-intro { justify-content: space-between; }
+  .quote-intro .quote-person { margin-top: 0; }
+}
+/* The build wraps logos and menu photos in <picture>; the wrapper takes no part in the layout and the logo keeps its exact colours. */
+picture.logo, .services-menu picture { display: contents; }
+main picture.logo img { filter: none; }
+/* Without this, <source> would take a cell of its own in those grids. */
+picture.logo > source, .services-menu source { display: none; }

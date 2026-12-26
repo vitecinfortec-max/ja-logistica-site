@@ -4,11 +4,12 @@
 
 /* Outfit is narrower than Arial; the fallback keeps heading line breaks while it loads.
  * One face per weight: without it, 800 falls to Arial Black, far wider, and the title jumps. */
-@font-face { font-family: "Outfit Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"); size-adjust: 101.5%; ascent-override: 98.5%; descent-override: 25.6%; line-gap-override: 0%; }
-@font-face { font-family: "Outfit Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"); size-adjust: 99.0%; ascent-override: 101.0%; descent-override: 26.3%; line-gap-override: 0%; }
-@font-face { font-family: "Outfit Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 93.4%; ascent-override: 107.1%; descent-override: 27.8%; line-gap-override: 0%; }
-@font-face { font-family: "Outfit Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 96.0%; ascent-override: 104.2%; descent-override: 27.1%; line-gap-override: 0%; }
-@font-face { font-family: "Outfit Fallback"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 95.5%; ascent-override: 104.7%; descent-override: 27.2%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit"; font-weight: 400 800; font-style: normal; font-display: swap; src: url("../assets/fonts/outfit-latin.woff2") format("woff2"); }
+@font-face { font-family: "Outfit Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("Roboto"); size-adjust: 101.5%; ascent-override: 98.5%; descent-override: 25.6%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("Roboto"); size-adjust: 99.0%; ascent-override: 101.0%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 93.4%; ascent-override: 107.1%; descent-override: 27.8%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 96.0%; ascent-override: 104.2%; descent-override: 27.1%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica-Bold"), local("Roboto Bold"); size-adjust: 95.5%; ascent-override: 104.7%; descent-override: 27.2%; line-gap-override: 0%; }
 
 :root {
   --font-display: 'Outfit', 'Outfit Fallback', sans-serif;

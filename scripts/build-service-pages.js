@@ -1,5 +1,5 @@
 'use strict';
-// Static output is committed: Vercel does not need a build step.
+// Writes the source pages. scripts/build-site.js then turns every photo into its responsive versions.
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
@@ -19,7 +19,7 @@ function extract(pattern, description) {
   return match[0];
 }
 // The home page starts with its quiet header button; pages without that hero must not.
-const sharedHead = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7).replace(",'hero-cta-visible'", '');
+const sharedHead = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7).replace(",'hero-cta-visible','whatsapp-wait'", '');
 function rebase(html) {
   return html.replace(/(href|src)="(assets|css|js)\//g, '$1="/$2/')
     .replace(/href="#(diferenciais|sobre|servicos|venda-conteineres|cobertura|clientes|contato|cotacao)"/g, 'href="/#$1"');
@@ -35,12 +35,8 @@ const sharedContainerSales = rebase(extract(/<div class="container-offer">[\s\S]
   .replace(/<picture class="container-offer-photo">[\s\S]*?<\/picture>\s*/, '');
 const sharedMainScript = rebase(extract(/<script src="js\/main\.js[^"]*"[^>]*><\/script>/, 'script principal'));
 function picture(photo, eager = false) {
-  const variants = photo.variants || [640, photo.width];
-  for (const file of [photo.file + '.jpg', ...variants.map(width => photo.file + '-' + width + '.webp')]) {
-    if (!fs.existsSync(path.join(root, 'assets/img', file))) throw new Error('Foto ausente: ' + file);
-  }
-  return '<picture><source type="image/webp" srcset="' + variants.map(width => '/assets/img/' + photo.file + '-' + width + '.webp ' + width + 'w').join(', ') +
-    '" sizes="(min-width: 1200px) and (hover: hover) and (pointer: fine) min(50vw, 1000px), (max-width: 800px) calc(100vw - 64px), 560px"><img src="/assets/img/' + photo.file +
+  if (!fs.existsSync(path.join(root, 'assets/img', photo.file + '.jpg'))) throw new Error('Foto ausente: ' + photo.file);
+  return '<picture><img sizes="(min-width: 1200px) and (hover: hover) and (pointer: fine) min(50vw, 1000px), (max-width: 800px) calc(100vw - 64px), 560px" src="/assets/img/' + photo.file +
     '.jpg" alt="' + escape(photo.alt) + '" width="' + photo.width + '" height="' + photo.height +
     '" decoding="async" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + '></picture>';
 }

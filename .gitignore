@@ -2,3 +2,5 @@
 .DS_Store
 Thumbs.db
 .hallmark/
+node_modules/
+dist/
