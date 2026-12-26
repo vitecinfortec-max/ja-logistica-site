@@ -26,8 +26,7 @@ const sharedHeader = rebase(extract(/<a class="skip-link"[\s\S]*?<\/header>/, 'c
   .replace('href="#topo" class="brand"', 'href="/" class="brand"');
 const sharedFooter = rebase(extract(/<footer class="site-footer">[\s\S]*?<\/footer>/, 'rodapé'));
 const sharedActions = rebase(home.slice(home.indexOf('</footer>') + 9, home.indexOf('<dialog id="galleryDialog"')));
-const sharedContainerSales = rebase(extract(/<aside id="venda-conteineres"[\s\S]*?<\/aside>/, 'venda de contêineres'));
-const sharedContainerViewer = rebase(extract(/<script src="js\/container-viewer\.js[^\"]*"[^>]*><\/script>/, 'visualização de contêiner'));
+const sharedContainerSales = rebase(extract(/<div class="container-offer">[\s\S]*?<div class="container-offer-contact">[\s\S]*?<\/div>\s*<\/div>/, 'venda de contêineres'));
 const sharedMainScript = rebase(extract(/<script src="js\/main\.js[^"]*"[^>]*><\/script>/, 'script principal'));
 function picture(photo, eager = false) {
   const variants = photo.variants || [640, photo.width];
@@ -60,8 +59,9 @@ for (const service of services) {
     'Olá, Luis Antonio! Vim pelo site da J.A Logística e gostaria de uma cotação.\n\nServiço: ' + service.name + '\n');
   let head = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7);
   // Coverage map and gallery filters are only present on the home page.
-  head = head.replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations)\.css[^"]*">/g, '');
-  if(service.slug!=="conteineres")head=head.replace(/\s*<link rel="stylesheet" href="css\/showcase\.css[^"]*">/, "");
+  // First-screen and polish layers are home-only; the container band style is for the containers page.
+  head = head.replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|first-screen|polish)\.css[^"]*">/g, '');
+  if (service.slug !== 'conteineres') head = head.replace(/\s*<link rel="stylesheet" href="css\/container-offer\.css[^"]*">/, '');
   head = head.replace(/<title>[\s\S]*?<\/title>/, '<title>' + escape(service.metaTitle) + '</title>')
     .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + escape(service.description) + '">')
     .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + url + '">')
@@ -114,7 +114,7 @@ for (const service of services) {
     '    <ul class="advantages-list service-capability-list">',
     ...service.includes.map(([title, text]) => '      <li><h3>' + escape(title) + '</h3><p>' + escape(text) + '</p></li>'),
     '    </ul></div></section>',
-    ...(service.slug === 'conteineres' ? ['  <div class="container service-sales-section">' + sharedContainerSales + '</div>'] : []),
+    ...(service.slug === 'conteineres' ? ['  <div id="venda-conteineres" class="container service-sales-section">' + sharedContainerSales + '</div>'] : []),
     '  <section class="service-planning service-content-section" aria-labelledby="planningTitle"><div class="container service-planning-grid">',
     '    <div class="service-planning-visual"><figure class="service-photo">' + picture(service.detailPhoto) + '<figcaption>' + escape(service.detailPhoto.caption) + '</figcaption></figure>',
     '      <div class="service-location-note"><strong>Nosso terminal</strong><p>Rodovia CE 155, 16.226 · Distrito Industrial<br>Caucaia (CE), em frente à fábrica do Cimento Apodi.</p><a href="/#contato">Ver localização e contatos <span aria-hidden="true">↗</span></a></div></div>',
@@ -131,7 +131,7 @@ for (const service of services) {
     '  <section class="service-related service-content-section" aria-labelledby="relatedTitle"><div class="container">',
     '    <div class="service-section-heading"><h2 id="relatedTitle">Outros serviços para sua operação</h2></div>',
     '    <div class="service-related-grid">' + services.filter(other => other.slug !== service.slug).map(other => '<a class="service-related-link" href="' + servicePath(other) + '"><div><span>' + escape(other.category) + '</span><h3>' + escape(other.name) + '</h3></div>' + arrow + '</a>').join('') + '</div>',
-    '  </div></section>', '</main>', sharedFooter, actions, sharedMainScript, ...(service.slug === 'conteineres' ? [sharedContainerViewer] : []), ...(service.heroGallery && service.heroGallery.length ? ['<script src="/js/service-carousel.js?v=20260927-1" defer></script>'] : []), '</body>', '</html>', ''
+    '  </div></section>', '</main>', sharedFooter, actions, sharedMainScript, ...(service.heroGallery && service.heroGallery.length ? ['<script src="/js/service-carousel.js?v=20260927-1" defer></script>'] : []), '</body>', '</html>', ''
   ].join('\n');
   write('servicos/' + service.slug + '.html', html);
   console.log('Gerado: ' + servicePath(service));

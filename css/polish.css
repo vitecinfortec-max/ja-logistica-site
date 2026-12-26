@@ -111,26 +111,3 @@
 .service-card-link { display: inline-block; padding: 9px 0; margin: -9px 0; }
 .coverage-contact { display: inline-flex; align-items: center; min-height: 44px; }
 .contact-email, .footer-contact a, .showcase-toolbar button { min-height: 44px; }
-
-/* ---------- 9. Container sales: one band with the contact and WhatsApp ---------- */
-.section.container-offer-section { padding: 56px 0; }
-.container-offer {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px 48px;
-  padding: 32px 40px; border-radius: 12px; background: var(--navy-deep); color: var(--white);
-}
-.container-offer-copy h2 { margin: 0 0 8px; color: var(--white); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
-.container-offer-copy p { max-width: 56ch; margin: 0; color: #d1e0e5; font-size: 17px; line-height: 1.6; }
-.container-offer-contact { display: flex; flex-shrink: 0; align-items: center; gap: 20px; }
-.container-offer-phone {
-  display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-size: 18px; font-weight: 700;
-  text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 5px;
-}
-.container-offer-phone:hover { text-decoration-color: currentColor; }
-.container-offer-whatsapp { gap: 10px; padding-left: 22px; padding-right: 22px; }
-.container-offer-whatsapp svg { flex-shrink: 0; width: 22px; height: 22px; fill: currentColor; }
-@media (max-width: 860px) {
-  .section.container-offer-section { padding: 40px 0; }
-  .container-offer { flex-direction: column; align-items: stretch; padding: 28px 24px; }
-  .container-offer-contact { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
-  .container-offer-phone { justify-content: center; }
-}
