@@ -310,3 +310,21 @@
     } else if (opener) opener.focus({ preventScroll: true });
   });
 })();
+
+/* Client strip: logos beyond its edge never count as "near the screen", so lazy loading alone
+   leaves gaps as they slide in. Load them all once the section comes close. */
+(function () {
+  'use strict';
+  var strip = document.querySelector('.logo-strip');
+  if (!strip) return;
+  function loadAll() {
+    strip.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+  }
+  if (!('IntersectionObserver' in window)) { loadAll(); return; }
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    observer.disconnect();
+    loadAll();
+  }, { rootMargin: '600px 0px' });
+  observer.observe(strip);
+})();

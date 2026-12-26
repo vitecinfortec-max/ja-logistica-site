@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="css/theme-amber.css?v=20261115-1">
 <link rel="stylesheet" href="css/header-blocks.css?v=20261225-1">
 <link rel="stylesheet" href="css/first-screen.css?v=20261225-1">
-<link rel="stylesheet" href="css/polish.css?v=20261227-5">
+<link rel="stylesheet" href="css/polish.css?v=20261227-6">
 <link rel="stylesheet" href="css/container-offer.css?v=20261225-1">
 <!-- Vercel Web Analytics: cookieless visit counts; enable it in the Vercel dashboard. Skipped on local previews. -->
 <script>if(/(^|\.)jalogisticas\.com$|\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var va=document.createElement("script");va.defer=true;va.src="/_vercel/insights/script.js";document.head.appendChild(va);}</script>
@@ -138,24 +138,45 @@
 
   <!-- CLIENTES: right under the numbers, the strongest proof on the page -->
   <section id="clientes" class="section clients-section" aria-labelledby="clientsTitle">
-    <div class="container clients-carousel">
+    <div class="container">
       <div class="clients-heading">
         <div><h2 id="clientsTitle" class="section-title">Empresas que atendemos</h2></div>
       </div>
-      <div id="clientsViewport" class="clients-viewport">
-        <div class="clients-grid" role="list" aria-label="Clientes da J.A Logística">
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-ecb.jpg" alt="ECB Rochas Ornamentais do Brasil" width="355" height="96" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-brother.jpg" alt="Brother Motopeças" width="366" height="138" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-opcao.jpg" alt="Opção Distribuidora" width="480" height="193" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-manuport.svg" alt="Manuport Logistics" width="389" height="80" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-apm-terminals.jpg" alt="APM Terminals" width="480" height="123" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-grendene.jpg" alt="Grendene" width="480" height="102" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-ourofertil.jpg" alt="Ourofertil" width="420" height="212" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-rejuntamix.jpg" alt="Rejuntamix" width="421" height="135" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-lotus-containers.jpg" alt="Lotus Containers" width="480" height="296" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-caru-containers.jpg" alt="CARU Containers" width="480" height="192" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-fortal-log.png" alt="Fortal Log Transportes" width="421" height="190" decoding="async" loading="lazy"></div>
-        <div class="client-logo" role="listitem"><img src="assets/logos/cliente-norsal.jpg" alt="Norsal" width="200" height="200" decoding="async" loading="lazy"></div>
+      <!-- One loop = both lists side by side; the second is a silent copy so the loop closes without a jump -->
+      <div class="logo-strip" role="group" aria-labelledby="clientsTitle" tabindex="0">
+        <div class="logo-strip-track">
+          <ul class="logo-strip-list" aria-label="Clientes da J.A Logística">
+            <li style="--h:44;--b:0.45;--o:0.85"><img src="assets/logos/cliente-apm-terminals.webp" alt="Logo APM Terminals" width="420" height="97" decoding="async" loading="lazy"></li>
+            <li style="--h:32;--b:0.45;--o:0.78"><img src="assets/logos/cliente-grendene.webp" alt="Logo Grendene" width="420" height="59" decoding="async" loading="lazy"></li>
+            <li style="--h:48;--b:0.85;--o:0.75"><img src="assets/logos/cliente-brother.webp" alt="Logo Brother Motopeças" width="362" height="131" decoding="async" loading="lazy"></li>
+            <li style="--h:60;--b:1;--o:0.78"><img src="assets/logos/cliente-lotus-containers.webp" alt="Logo Lotus Containers" width="248" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:1;--o:0.7"><img src="assets/logos/cliente-caru-containers.webp" alt="Logo CARU Containers" width="375" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:36;--b:0.45;--o:0.85"><img src="assets/logos/cliente-manuport.webp" alt="Logo Manuport Logistics" width="420" height="86" decoding="async" loading="lazy"></li>
+            <li class="is-redondo" style="--h:72"><img src="assets/logos/cliente-epau.webp" alt="Logo EPAU Indústria" width="200" height="200" decoding="async" loading="lazy"></li>
+            <li style="--h:58;--b:0.8;--o:0.85"><img src="assets/logos/cliente-access-global.webp" alt="Logo Access Global Logistics" width="332" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:54;--b:0.75;--o:0.75"><img src="assets/logos/cliente-ourofertil.webp" alt="Logo Ourofertil" width="304" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:0.75;--o:0.85"><img src="assets/logos/cliente-fortal-log.webp" alt="Logo Fortal Log" width="370" height="107" decoding="async" loading="lazy"></li>
+            <li style="--h:50;--b:0.55;--o:0.85"><img src="assets/logos/cliente-opcao.webp" alt="Logo Opção Distribuidora" width="420" height="145" decoding="async" loading="lazy"></li>
+            <li style="--h:40;--b:1;--o:0.62"><img src="assets/logos/cliente-rejuntamix.webp" alt="Logo Rejuntamix" width="403" height="119" decoding="async" loading="lazy"></li>
+            <li style="--h:64;--b:1;--o:0.78"><img src="assets/logos/cliente-norsal.webp" alt="Logo Norsal" width="166" height="128" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:0.75;--o:0.85"><img src="assets/logos/cliente-ecb.webp" alt="Logo ECB Rochas Ornamentais do Brasil" width="350" height="91" decoding="async" loading="lazy"></li>
+          </ul>
+          <ul class="logo-strip-list" aria-hidden="true">
+            <li style="--h:44;--b:0.45;--o:0.85"><img src="assets/logos/cliente-apm-terminals.webp" alt="" width="420" height="97" decoding="async" loading="lazy"></li>
+            <li style="--h:32;--b:0.45;--o:0.78"><img src="assets/logos/cliente-grendene.webp" alt="" width="420" height="59" decoding="async" loading="lazy"></li>
+            <li style="--h:48;--b:0.85;--o:0.75"><img src="assets/logos/cliente-brother.webp" alt="" width="362" height="131" decoding="async" loading="lazy"></li>
+            <li style="--h:60;--b:1;--o:0.78"><img src="assets/logos/cliente-lotus-containers.webp" alt="" width="248" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:1;--o:0.7"><img src="assets/logos/cliente-caru-containers.webp" alt="" width="375" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:36;--b:0.45;--o:0.85"><img src="assets/logos/cliente-manuport.webp" alt="" width="420" height="86" decoding="async" loading="lazy"></li>
+            <li class="is-redondo" style="--h:72"><img src="assets/logos/cliente-epau.webp" alt="" width="200" height="200" decoding="async" loading="lazy"></li>
+            <li style="--h:58;--b:0.8;--o:0.85"><img src="assets/logos/cliente-access-global.webp" alt="" width="332" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:54;--b:0.75;--o:0.75"><img src="assets/logos/cliente-ourofertil.webp" alt="" width="304" height="150" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:0.75;--o:0.85"><img src="assets/logos/cliente-fortal-log.webp" alt="" width="370" height="107" decoding="async" loading="lazy"></li>
+            <li style="--h:50;--b:0.55;--o:0.85"><img src="assets/logos/cliente-opcao.webp" alt="" width="420" height="145" decoding="async" loading="lazy"></li>
+            <li style="--h:40;--b:1;--o:0.62"><img src="assets/logos/cliente-rejuntamix.webp" alt="" width="403" height="119" decoding="async" loading="lazy"></li>
+            <li style="--h:64;--b:1;--o:0.78"><img src="assets/logos/cliente-norsal.webp" alt="" width="166" height="128" decoding="async" loading="lazy"></li>
+            <li style="--h:44;--b:0.75;--o:0.85"><img src="assets/logos/cliente-ecb.webp" alt="" width="350" height="91" decoding="async" loading="lazy"></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -499,7 +520,7 @@
 
 <script src="js/track.js?v=20261225-2" defer></script>
 <script src="js/main.js?v=20261108-origem" defer></script>
-<script src="js/interactions.js?v=20261225-1" defer></script>
+<script src="js/interactions.js?v=20261227-1" defer></script>
   <script src="js/explore.js?v=20261227-2" defer></script>
 <script src="js/cities.js?v=20260926-1" defer></script>
 </body>
