@@ -366,20 +366,6 @@ main > section#sobre { padding-top: 72px; padding-bottom: 72px; }
 @media (min-width: 981px) { .site-footer .footer-inner { grid-template-columns: 1.2fr 1.2fr 1.1fr auto; gap: 40px 56px; } .site-footer .footer-bottom p { padding-left: 0; } }
 @media (max-width: 760px) { .site-footer .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } .site-footer .footer-nav a { min-height: 44px; } .quote-person { padding-bottom: 12px; } .site-footer .footer-bottom { padding-bottom: 28px; } }
 
-/* ---------- 39. Client case ---------- */
-.client-case {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 8px 24px;
-  margin: 32px 0 0; padding: 20px 24px; border-left: 3px solid #2e7a87; background: #f4f8f9;
-}
-.client-case-photo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #d9e5e8; color: #3b4b53; font-size: 13px; }
-.client-case blockquote { margin: 0; }
-.client-case blockquote p { max-width: 68ch; margin: 0; color: var(--navy); font-size: 18px; line-height: 1.55; }
-.client-case figcaption { display: grid; gap: 2px; color: #3b4b53; font-size: 15px; }
-.client-case figcaption strong { color: var(--navy); font-size: 16px; }
-.client-case.is-draft { border: 2px dashed var(--orange); }
-.client-case.is-draft::before { content: "Modelo a preencher. Não aparece no site oficial."; grid-column: 1 / -1; color: #8a4a17; font-size: 14px; font-weight: 700; }
-@media (max-width: 760px) { .client-case { grid-template-columns: 56px minmax(0, 1fr); } .client-case-photo { width: 56px; height: 56px; } .client-case figcaption { grid-column: 2; } }
-
 /* ---------- 40. Quote: the panel and the form always end on the same line ---------- */
 @media (min-width: 901px) {
   #cotacao .quote-layout { align-items: stretch; }
@@ -428,10 +414,10 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
   .coverage-map figcaption p, .form-field > p.field-hint, .quote-form > .quote-privacy, #quoteFormInfo, .quote-person-role { font-size: calc(12 * var(--t)); }
   .service-card-copy .service-category, .coverage-details .coverage-detail-label, .coverage-details .coverage-detail-note, .coverage-legend > li, .contact-address .contact-reference, .site-footer .footer-brand p, .site-footer .footer-nav a, .site-footer .footer-bottom p { font-size: calc(13 * var(--t)); }
   .stat-item .stat-label, .terminal-facts dt, .coverage-controls > button, .quote-step-count, .quote-form label, .contact-card p.contact-person, .hero .hero-eyebrow, .hero .hero-eyebrow span, .contact-email > span, .contact-card .contact-action, .site-footer address, .site-footer .footer-contact p, .site-footer .footer-hours dt, .site-footer .footer-hours dd { font-size: calc(14 * var(--t)); }
-  .sectors-grid li p, .contact-address strong, .contact-address span:not(.contact-reference), .client-case figcaption, .partners-strip li { font-size: calc(15 * var(--t)); }
+  .sectors-grid li p, .contact-address strong, .contact-address span:not(.contact-reference), .partners-strip li { font-size: calc(15 * var(--t)); }
   .site-header .main-nav > a, .site-header .main-nav .services-nav-toggle, .site-header .header-quote, .btn, .service-card-copy .service-more, .quote-intro .quote-lead, .quote-intro .quote-reply, .quote-intro .quote-phone, .quote-next, .quote-back, .quote-submit, .directions-link, .quote-form :is(input, select, textarea), .site-footer h2 { font-size: calc(16 * var(--t)); }
   .section .container-offer .container-offer-copy p, .coverage-details #coverageDetailText { font-size: calc(17 * var(--t)); }
-  .hero .hero-sub, .client-case blockquote p, .container-offer .container-offer-phone, .coverage-copy .coverage-intro, .faq-list summary, .faq-list details p, .contact-card h3 { font-size: calc(18 * var(--t)); }
+  .hero .hero-sub, .container-offer .container-offer-phone, .coverage-copy .coverage-intro, .faq-list summary, .faq-list details p, .contact-card h3 { font-size: calc(18 * var(--t)); }
   .service-card-copy p { font-size: calc(19 * var(--t)); }
   .advantages-list p, .about-summary .about-copy p, .quote-person strong { font-size: calc(20 * var(--t)); }
   .coverage-details h3, .quote-step-title { font-size: calc(22 * var(--t)); }
@@ -531,11 +517,16 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 }
 
 /* ---------- 47. Hero photo: tighter frame on the container and the crew at work ---------- */
-.hero-slide img { object-position: 80% 42%; }
+/* The photo itself melts into the hero's ground at the top and right, so it always sits top right. On wide, low
+   heroes it stops growing before the frame would cut the wheels, and its left side fades too. */
+.hero-slide img { object-position: 100% 0; }
+@media (min-width: 1200px) {
+  .hero-slide img { position: absolute; top: 0; right: 0; width: auto; height: 100%; aspect-ratio: 1.5; max-width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+}
 /* On fractional widths the photo left a hairline at its edge, across the title. */
 .hero-overlay { left: -2px; }
 .hero-title .text-accent { white-space: nowrap; }
-@media (max-width: 760px) { .hero-slide img { object-position: 66% center; } }
+@media (max-width: 760px) { .hero-slide img { object-position: 88% 0; } }
 
 /* ---------- 48. Contacts: each area has its own mark; only the commercial action is a button ---------- */
 .contact-card { position: relative; }
@@ -565,3 +556,21 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 }
 .sectors-grid li p { min-height: 0; }
 @media (min-width: 1800px) { .sectors-grid li > div { padding-left: 16px; padding-right: 16px; } .sectors-grid li p { font-size: calc(14 * var(--t)); } }
+
+/* ---------- 50. Closing gaps: sales band, quote cards, footer ---------- */
+@media (min-width: 861px) {
+  body:not(.service-page) .section .container-offer { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  body:not(.service-page) .section .container-offer-photo { min-height: clamp(236px, 15.5vw, 400px); }
+}
+@media (min-width: 901px) {
+  .quote-intro, .quote-form { padding: clamp(28px, 2.1vw, 44px) clamp(32px, 2.6vw, 56px); }
+  .quote-form > .quote-privacy { padding-top: 12px; }
+  .quote-intro .quote-person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 16px 24px; }
+  .quote-intro .quote-phone { margin: 0; color: var(--white); font-size: calc(20 * var(--t)); font-weight: 600; white-space: nowrap; }
+}
+/* Five even columns: the logo and the company lines are neighbours like any other. */
+@media (min-width: 1200px) {
+  .site-footer .footer-inner { grid-template-columns: repeat(5, auto); }
+  .site-footer .footer-brand { display: contents; }
+  .site-footer .footer-brand img { align-self: start; }
+}

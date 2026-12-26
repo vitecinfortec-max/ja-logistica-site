@@ -329,14 +329,6 @@
   observer.observe(strip);
 })();
 
-/* Case block: a draft the company still has to fill in. Previews show it, the official site never does. */
-(function () {
-  'use strict';
-  var draft = document.getElementById('caseDraft');
-  if (!draft || !draft.content || /(^|\.)jalogisticas\.com$/.test(location.hostname)) return;
-  draft.parentNode.insertBefore(draft.content.cloneNode(true), draft);
-})();
-
 /* One orange button per screen. While the hero's own button is in view the header shows a plain link and the
    floating WhatsApp waits; beside the quote form and the container sales button the header one is an outline. */
 (function () {
