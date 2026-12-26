@@ -254,3 +254,60 @@ main picture img { filter: saturate(.92) contrast(1.04); }
   .quote-intro .quote-reply { margin-top: 6px; }
   .quote-intro .quote-person { margin-top: 18px; padding: 16px 24px 18px; }
 }
+
+/* ---------- 28. FAQ: title on top, questions in two columns ---------- */
+.faq-section .faq-layout, .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.faq-intro .section-title { margin-bottom: 0; }
+@media (min-width: 901px) {
+  .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px 20px; }
+  .faq-list summary { min-height: 84px; font-size: 18px; }
+}
+
+/* ---------- 29. Contact: compact cards, wider map ---------- */
+.contact-card { padding: 20px 22px 14px; }
+.contact-phone-number { margin-top: 6px; }
+.contact-channels { margin-top: 0; }
+.contact-action { margin-top: 2px; padding-top: 6px; }
+@media (min-width: 901px) {
+  .contact-layout { grid-template-columns: minmax(320px, 380px) minmax(0, 1fr); gap: clamp(20px, 2vw, 32px); }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .contact-card, .contact-commercial { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 0 28px; }
+  .contact-channels { grid-column: 2; }
+}
+
+/* ---------- 30. Coverage map: opens on the Nordeste ---------- */
+.coverage-svg { overflow: hidden; max-height: none; border-radius: 10px; }
+.coverage-callout-title { font-size: 13px; }
+@media (min-width: 1051px) { .coverage-explorer { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; } }
+.coverage-actions .coverage-contact {
+  font-size: 16px; font-weight: 600; text-decoration: underline;
+  text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+
+/* ---------- 31. Phones: service rows with a small photo beside the text ---------- */
+@media (max-width: 760px) {
+  .service-card, .service-card:nth-child(even) {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 0 16px; padding: 20px 0;
+  }
+  .service-card > picture, .service-card:nth-child(even) > picture { order: 0; aspect-ratio: 4 / 5; }
+  .service-card-copy { padding: 0; }
+  .service-card h3 { font-size: 20px; }
+  .service-card-copy p { margin-bottom: 0; }
+  .service-card-copy .service-more { min-height: 0; margin-top: 10px; padding: 0; border: 0; background: none; font-size: 15px; }
+}
+/* The crop fades out instead of ending in a hard edge; the label keeps a normal text size. */
+.coverage-svg {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to top, transparent, #000 16%);
+  mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to top, transparent, #000 16%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.coverage-svg[data-view="norte"] {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 16%); mask-image: linear-gradient(to top, transparent, #000 16%);
+}
+.coverage-map figcaption { margin-top: 16px; }
+@media (min-width: 1051px) {
+  .coverage-svg:not([data-view="norte"]) :is(.coverage-callout, .coverage-callout-title, .coverage-callout-sub) {
+    transform-box: view-box; transform-origin: 484.8px 94.8px; transform: scale(.66);
+  }
+}

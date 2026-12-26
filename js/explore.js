@@ -32,9 +32,13 @@
       note: document.getElementById('coverageDetailNote')
     };
     var activeRegion = '';
+    // The map opens on the Nordeste; choosing the Norte widens it to show the whole region.
+    var views = { nordeste: '230 40 390 310', terminal: '230 40 390 310', norte: '0 10 620 493' };
     function selectRegion(key) {
       if (!regions[key] || key === activeRegion) return;
       activeRegion = key;
+      coverage.querySelector('.coverage-svg').setAttribute('viewBox', views[key]);
+      coverage.querySelector('.coverage-svg').setAttribute('data-view', key);
       Object.keys(fields).forEach(function (field) { fields[field].textContent = regions[key][field]; });
       controls.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.coverageSelect === key)); });
       mapTargets.forEach(function (target) { target.setAttribute('aria-pressed', String(target.dataset.coverageTarget === key)); });
