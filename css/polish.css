@@ -555,7 +555,7 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
   .site-footer .footer-brand img { margin: 0; }
 }
 .sectors-grid li p { min-height: 0; }
-@media (min-width: 1800px) { .sectors-grid li > div { padding-left: 16px; padding-right: 16px; } .sectors-grid li p { font-size: calc(14 * var(--t)); } }
+
 
 /* ---------- 50. Closing gaps: sales band, quote cards, footer ---------- */
 @media (min-width: 861px) {
@@ -574,3 +574,7 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
   .site-footer .footer-brand { display: contents; }
   .site-footer .footer-brand img { align-self: start; }
 }
+
+/* ---------- 51. Six sectors: three by two on desktops, wide photos so both rows stay on screen ---------- */
+@media (min-width: 641px) { .sectors-grid picture { aspect-ratio: 16 / 9; } }
+@media (min-width: 981px) { .sectors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
