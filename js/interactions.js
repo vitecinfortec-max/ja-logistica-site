@@ -328,3 +328,11 @@
   }, { rootMargin: '600px 0px' });
   observer.observe(strip);
 })();
+
+/* Case block: a draft the company still has to fill in. Previews show it, the official site never does. */
+(function () {
+  'use strict';
+  var draft = document.getElementById('caseDraft');
+  if (!draft || !draft.content || /(^|\.)jalogisticas\.com$/.test(location.hostname)) return;
+  draft.parentNode.insertBefore(draft.content.cloneNode(true), draft);
+})();

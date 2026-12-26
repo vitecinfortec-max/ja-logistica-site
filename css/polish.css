@@ -148,13 +148,13 @@
 .coverage-actions .coverage-quote:hover svg { translate: 3px 0; }
 
 /* ---------- 14. Rhythm: one section spacing, one h2 size ---------- */
-main > section[id]:not(.hero):not(.stats-band) { padding-top: 96px; padding-bottom: 96px; }
+main > section[id]:not(.hero):not(.stats-band) { padding-top: var(--sec); padding-bottom: var(--sec); }
 body:not(.service-page) main h2.section-title, #containerSalesTitle, #coverageTitle, #quoteTitle {
   font-size: clamp(28px, 2.67vw, 38px); line-height: 1.2; letter-spacing: -.02em;
 }
-@media (max-width: 760px) {
-  main > section[id]:not(.hero):not(.stats-band) { padding-top: 64px; padding-bottom: 64px; }
-}
+/* --sec: a full section. --sec-tight: sections that are one band or one card. */
+:root { --sec: 88px; --sec-tight: 64px; }
+@media (max-width: 760px) { :root { --sec: 60px; --sec-tight: 44px; } }
 
 /* ---------- 15. Quote form: the box follows each step instead of stretching to the panel ---------- */
 #cotacao .quote-layout { align-items: start; }
@@ -220,8 +220,8 @@ main picture img { filter: saturate(.92) contrast(1.04); }
 /* The extra line must not make the panel taller than the form beside it. */
 .quote-reply { grid-column: 1; }
 @media (min-width: 981px) {
-  .quote-intro .quote-reply { margin-top: 6px; }
-  .quote-intro .quote-person { margin-top: 18px; padding: 16px 24px 18px; }
+  .quote-intro .quote-reply { margin-top: 10px; }
+  .quote-intro .quote-person { margin-top: 28px; padding: 18px 24px 14px; }
 }
 
 /* ---------- 28. FAQ: title on top, questions in two columns ---------- */
@@ -312,4 +312,76 @@ main picture img { filter: saturate(.92) contrast(1.04); }
   .logo-strip-track { width: auto; animation: none !important; }
   .logo-strip-list { flex: 1; flex-wrap: wrap; height: auto; padding: 0; gap: 28px 44px; }
   .logo-strip-list[aria-hidden] { display: none; }
+}
+
+/* ---------- 33. Rhythm, second pass: no double gaps ---------- */
+main > section#clientes, main > section#venda-conteineres, main > section#cotacao { padding-top: var(--sec-tight); padding-bottom: var(--sec-tight); }
+/* Neighbours on the same white ground share one gap instead of adding two. */
+main > section#setores, main > section#duvidas { padding-top: 0; }
+main > section#sobre { padding-top: 72px; padding-bottom: 72px; }
+@media (max-width: 760px) { main > section#sobre { padding-top: 52px; padding-bottom: 52px; } }
+
+/* ---------- 34. Partners: transparent logos, equal weight ---------- */
+.partners-strip { margin-top: 0; padding-top: 32px; }
+.partners-strip li { grid-template-rows: 52px auto; align-items: center; }
+.partners-strip img { height: calc(var(--h, 40) * 1px); max-width: 100%; }
+
+/* ---------- 35. Container sales: photo, text and contact fill the band ---------- */
+.section .container-offer { padding: 0 40px 0 0; overflow: hidden; }
+.section .container-offer-photo { flex: 0 0 300px; align-self: stretch; }
+.container-offer-photo img { display: block; width: 100%; height: 100%; min-height: 184px; object-fit: cover; }
+.section .container-offer-copy { flex: 1; padding: 32px 0; }
+@media (max-width: 1100px) and (min-width: 861px) { .section .container-offer { gap: 24px 28px; } .section .container-offer-photo { flex-basis: 220px; } }
+@media (max-width: 860px) {
+  .section .container-offer { gap: 20px; padding: 0 0 26px; }
+  .section .container-offer-photo { flex: none; }
+  .container-offer-photo img { height: auto; min-height: 0; aspect-ratio: 16 / 8; }
+  .section .container-offer-copy, .section .container-offer-contact { padding: 0 24px; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .section .container-offer-photo img { aspect-ratio: 16 / 5; } }
+
+/* ---------- 36. Coverage card: both columns the same height ---------- */
+@media (min-width: 1051px) {
+  .coverage-explorer { align-items: center; padding-top: 36px; padding-bottom: 32px; }
+  .coverage-svg { max-height: 520px; }
+}
+
+/* ---------- 37. Service links: quiet, so orange buttons lead ---------- */
+.service-card-copy .service-more {
+  align-self: flex-start; min-height: 0; padding: 0 0 4px; border: 0; border-bottom: 2px solid var(--orange); border-radius: 0; background: none; color: var(--navy);
+}
+.service-card:hover .service-more { background: none; color: var(--navy); }
+@media (max-width: 760px) { .service-card-copy .service-more { border-bottom: 0; padding: 0; } }
+
+/* ---------- 38. Footer: four columns and one closing line ---------- */
+.site-footer { padding-top: 44px; padding-bottom: 0; }
+.site-footer .footer-inner { padding-top: 0; padding-bottom: 32px; }
+.site-footer .footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.site-footer .footer-nav a { display: inline-flex; align-items: center; min-height: 32px; }
+.site-footer .footer-bottom { display: block; padding-top: 16px; padding-bottom: 20px; }
+.site-footer .footer-bottom p { margin: 0; text-align: left; }
+/* Right side on wide screens: the floating WhatsApp button sits bottom left. */
+@media (min-width: 761px) { .site-footer .footer-bottom p { text-align: right; } }
+.site-footer .footer-contact p { margin: 0; }
+@media (min-width: 981px) { .site-footer .footer-inner { grid-template-columns: 1.2fr 1.2fr 1.1fr auto; gap: 40px 56px; } .site-footer .footer-bottom p { padding-left: 0; } }
+@media (max-width: 760px) { .site-footer .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } .site-footer .footer-nav a { min-height: 44px; } .quote-person { padding-bottom: 12px; } .site-footer .footer-bottom { padding-bottom: 28px; } }
+
+/* ---------- 39. Client case ---------- */
+.client-case {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 8px 24px;
+  margin: 32px 0 0; padding: 20px 24px; border-left: 3px solid #2e7a87; background: #f4f8f9;
+}
+.client-case-photo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #d9e5e8; color: #3b4b53; font-size: 13px; }
+.client-case blockquote { margin: 0; }
+.client-case blockquote p { max-width: 68ch; margin: 0; color: var(--navy); font-size: 18px; line-height: 1.55; }
+.client-case figcaption { display: grid; gap: 2px; color: #3b4b53; font-size: 15px; }
+.client-case figcaption strong { color: var(--navy); font-size: 16px; }
+.client-case.is-draft { border: 2px dashed var(--orange); }
+.client-case.is-draft::before { content: "Modelo a preencher. Não aparece no site oficial."; grid-column: 1 / -1; color: #8a4a17; font-size: 14px; font-weight: 700; }
+@media (max-width: 760px) { .client-case { grid-template-columns: 56px minmax(0, 1fr); } .client-case-photo { width: 56px; height: 56px; } .client-case figcaption { grid-column: 2; } }
+
+/* ---------- 40. Quote panel as tall as the first step of the form ---------- */
+@media (min-width: 1051px) {
+  .quote-intro { display: flex; flex-direction: column; min-height: 506px; }
+  .quote-intro .quote-person { margin-top: auto; }
 }

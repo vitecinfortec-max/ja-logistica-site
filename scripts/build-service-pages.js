@@ -28,7 +28,9 @@ const sharedFooter = rebase(extract(/<footer class="site-footer">[\s\S]*?<\/foot
 // Floating WhatsApp button and the phone action bar: from the footer's end to the end of the bar.
 const sharedActions = rebase((home.slice(home.indexOf('</footer>') + 9).match(/^[\s\S]*?<nav class="mobile-actionbar[\s\S]*?<\/nav>\n?/) || [''])[0]);
 if (!sharedActions.includes('mobile-actionbar')) throw new Error('Barra de ações não encontrada na página inicial');
-const sharedContainerSales = rebase(extract(/<div class="container-offer">[\s\S]*?<div class="container-offer-contact">[\s\S]*?<\/div>\s*<\/div>/, 'venda de contêineres'));
+const sharedContainerSales = rebase(extract(/<div class="container-offer">[\s\S]*?<div class="container-offer-contact">[\s\S]*?<\/div>\s*<\/div>/, 'venda de contêineres'))
+  // The containers page already opens with this photo, so its band goes without it.
+  .replace(/<picture class="container-offer-photo">[\s\S]*?<\/picture>\s*/, '');
 const sharedMainScript = rebase(extract(/<script src="js\/main\.js[^"]*"[^>]*><\/script>/, 'script principal'));
 function picture(photo, eager = false) {
   const variants = photo.variants || [640, photo.width];
