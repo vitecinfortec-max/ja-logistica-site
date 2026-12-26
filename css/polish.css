@@ -59,3 +59,28 @@
 @media (prefers-reduced-motion: reduce) {
   .service-more, .service-more svg { transition: none; }
 }
+
+/* ---------- 6. Quote form in three steps (js/interactions.js) ---------- */
+.quote-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; }
+.quote-progress span { height: 4px; border-radius: 2px; background: var(--line, #dfe7ea); transition: background-color .2s ease; }
+.quote-progress span.is-done { background: var(--orange); }
+.quote-step-count { margin: 0 0 18px; color: #55626b; font-size: 14px; font-weight: 600; }
+.quote-step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.quote-step[hidden], .quote-nav [hidden] { display: none; }
+.quote-step-title { margin: 0 0 16px; padding: 0; color: var(--navy); font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.25; }
+.quote-nav { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.quote-nav .quote-next, .quote-nav .quote-submit { flex: 1; }
+.quote-next, .quote-back {
+  display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 10px 18px;
+  border-radius: 10px; font: inherit; font-size: 16px; cursor: pointer; transition: background-color .18s ease, color .18s ease;
+}
+.quote-next { border: 2px solid transparent; background: var(--orange); color: var(--navy-deep); font-weight: 700; }
+.quote-next:hover { background: var(--orange-dark); }
+.quote-back { border: 2px solid var(--navy); background: transparent; color: var(--navy); font-weight: 600; }
+.quote-back:hover { background: var(--navy); color: var(--white); }
+.quote-next svg, .quote-back svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.quote-next:focus-visible, .quote-back:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .quote-nav { flex-direction: column-reverse; align-items: stretch; }
+  .quote-nav .quote-back { justify-content: center; }
+}

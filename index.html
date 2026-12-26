@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="css/theme-amber.css?v=20261115-1">
 <link rel="stylesheet" href="css/header-blocks.css?v=20261225-1">
 <link rel="stylesheet" href="css/first-screen.css?v=20261225-1">
-<link rel="stylesheet" href="css/polish.css?v=20261225-1">
+<link rel="stylesheet" href="css/polish.css?v=20261225-3">
 <!-- Vercel Web Analytics: cookieless visit counts; enable it in the Vercel dashboard. Skipped on local previews. -->
 <script>if(/(^|\.)jalogisticas\.com$|\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var va=document.createElement("script");va.defer=true;va.src="/_vercel/insights/script.js";document.head.appendChild(va);}</script>
 </head>
@@ -448,13 +448,24 @@
           <span class="quote-form-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M8 12h8M8 16h5"/></svg></span>
           <div><h3 id="quoteFormTitle">Solicite sua cotação</h3><p id="quoteFormInfo">Os campos com * são obrigatórios.</p></div>
         </div>
-        <div class="form-field"><label for="quoteService">Qual serviço você precisa? <span class="field-required" aria-hidden="true">*</span></label><select id="quoteService" name="service" required><option value="">Selecione um serviço</option><option>Cargas especiais</option><option>Contêineres e carga geral</option><option>Armazenagem</option><option>Movimentação de cargas</option><option>Transporte de bobinas</option><option>Outra operação</option></select></div>
-        <div class="form-field"><label for="quoteName">Seu nome <span>(opcional)</span></label><input id="quoteName" name="name" autocomplete="name" maxlength="80" placeholder="Como podemos chamar você?"></div>
+        <!-- Three steps: service, route and cargo, then contact and review. js/interactions.js shows one at a time. -->
+        <div class="quote-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p id="quoteStepCount" class="quote-step-count" aria-live="polite">Passo 1 de 3: serviço</p>
+        <fieldset class="quote-step" data-step="1" data-step-name="serviço">
+        <legend class="quote-step-title">Qual serviço você precisa?</legend>
+        <div class="form-field"><label for="quoteService">Serviço <span class="field-required" aria-hidden="true">*</span></label><select id="quoteService" name="service" required><option value="">Selecione um serviço</option><option>Cargas especiais</option><option>Contêineres e carga geral</option><option>Armazenagem</option><option>Movimentação de cargas</option><option>Transporte de bobinas</option><option>Outra operação</option></select></div>
+        </fieldset>
+        <fieldset class="quote-step" data-step="2" data-step-name="rota e carga" hidden>
+        <legend class="quote-step-title">Para onde e o quê?</legend>
         <div class="form-row" id="quoteRouteRow">
           <div class="form-field"><label for="quoteOrigin"><span id="quoteOriginLabel">Origem</span> <span>(opcional)</span></label><input id="quoteOrigin" name="origin" data-city-search maxlength="100" placeholder="Cidade / UF"></div>
           <div class="form-field" id="quoteDestinationField"><label for="quoteDestination">Destino <span>(opcional)</span></label><input id="quoteDestination" name="destination" data-city-search maxlength="100" placeholder="Cidade / UF"></div>
         </div>
         <div class="form-field"><label for="quoteCargo">Descreva sua carga <span class="field-required" aria-hidden="true">*</span></label><textarea id="quoteCargo" name="cargo" rows="4" maxlength="1000" required aria-describedby="quoteCargoHint" placeholder="O que você precisa transportar, armazenar ou movimentar?"></textarea><p id="quoteCargoHint" class="field-hint">Tipo de carga, peso, dimensões e data desejada, se disponíveis. Para armazenagem, informe também o período.</p></div>
+        </fieldset>
+        <fieldset class="quote-step" data-step="3" data-step-name="contato e revisão" hidden>
+        <legend class="quote-step-title">Revise e envie</legend>
+        <div class="form-field"><label for="quoteName">Seu nome <span>(opcional)</span></label><input id="quoteName" name="name" autocomplete="name" maxlength="80" placeholder="Como podemos chamar você?"></div>
         <section class="quote-preview" aria-labelledby="quotePreviewTitle" hidden>
           <div class="quote-preview-heading"><h4 id="quotePreviewTitle">Resumo da sua solicitação</h4><p id="quotePreviewStatus" class="quote-preview-status" role="status"></p></div>
           <dl>
@@ -465,7 +476,12 @@
             <div><dt>Carga</dt><dd data-preview="cargo"></dd></div>
           </dl>
         </section>
-        <button class="quote-submit" type="submit"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-4.7A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 7.5c0 4.5 3.5 8 8 8l1-2.5-3-1-1 1a8 8 0 0 1-2.5-2.5l1-1-1-3L8 7.5Z"/></svg><span>Continuar no WhatsApp</span></button>
+        </fieldset>
+        <div class="quote-nav">
+        <button type="button" class="quote-back" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg><span>Voltar</span></button>
+        <button type="button" class="quote-next"><span>Continuar</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button class="quote-submit" type="submit" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-4.7A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 7.5c0 4.5 3.5 8 8 8l1-2.5-3-1-1 1a8 8 0 0 1-2.5-2.5l1-1-1-3L8 7.5Z"/></svg><span>Continuar no WhatsApp</span></button>
+        </div>
         <p class="quote-privacy">Os dados deste formulário não são armazenados pelo site. Ao continuar, eles são incluídos na mensagem aberta no WhatsApp.</p>
         <div id="quoteResult" class="quote-result" role="status" hidden><p>Mensagem preparada. Revise e conclua o envio no WhatsApp.</p><a id="quoteFallback" target="_blank" rel="noopener noreferrer">Abrir a mensagem no WhatsApp ↗</a></div>
       </form>
@@ -606,8 +622,9 @@
     </div>
   </div>
 </dialog>
+<script src="js/track.js?v=20261225-1" defer></script>
 <script src="js/main.js?v=20261108-origem" defer></script>
-<script src="js/interactions.js?v=20261108-origem" defer></script>
+<script src="js/interactions.js?v=20261225-1" defer></script>
   <script src="js/explore.js?v=20261105-polish1" defer></script>
 <script src="js/cities.js?v=20260926-1" defer></script>
 <script src="js/container-viewer.js?v=20261108-1" defer></script>

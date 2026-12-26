@@ -73,10 +73,55 @@
         syncService();
       });
     });
+    // Steps: one fieldset at a time; each must be valid before the next one opens.
+    var steps = Array.from(form.querySelectorAll('.quote-step'));
+    var progress = Array.from(form.querySelectorAll('.quote-progress span'));
+    var stepCount = document.getElementById('quoteStepCount');
+    var backButton = form.querySelector('.quote-back');
+    var nextButton = form.querySelector('.quote-next');
+    var submitButton = form.querySelector('.quote-submit');
+    var currentStep = 1;
+    function track(name, data) { if (window.jaTrack) window.jaTrack(name, data); }
+    function stepIsValid(step) {
+      if (step === 2) cargo.setCustomValidity(cargo.value.trim() ? '' : 'Descreva a carga para preparar sua cotação.');
+      var fields = Array.from(steps[step - 1].querySelectorAll('input, select, textarea')).filter(function (field) { return !field.disabled; });
+      for (var i = 0; i < fields.length; i += 1) {
+        if (!fields[i].checkValidity()) { fields[i].reportValidity(); return false; }
+      }
+      return true;
+    }
+    function showStep(step, moveFocus) {
+      currentStep = step;
+      steps.forEach(function (fieldset, index) { fieldset.hidden = index !== step - 1; });
+      progress.forEach(function (bar, index) { bar.classList.toggle('is-done', index < step); });
+      stepCount.textContent = 'Passo ' + step + ' de ' + steps.length + ': ' + steps[step - 1].dataset.stepName;
+      backButton.hidden = step === 1;
+      nextButton.hidden = step === steps.length;
+      submitButton.hidden = step !== steps.length;
+      if (step === steps.length) updatePreview();
+      if (!moveFocus) return;
+      var first = steps[step - 1].querySelector('input:not([disabled]), select, textarea');
+      if (first) first.focus({ preventScroll: true });
+      var top = form.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) {
+        form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+    function goNext() {
+      if (!stepIsValid(currentStep)) return;
+      if (currentStep === 1) track('Cotação: etapa', { etapa: '1 serviço', servico: service.value });
+      if (currentStep === 2) track('Cotação: etapa', { etapa: '2 rota e carga', servico: service.value });
+      showStep(Math.min(currentStep + 1, steps.length), true);
+    }
+    nextButton.addEventListener('click', goNext);
+    backButton.addEventListener('click', function () { showStep(Math.max(currentStep - 1, 1), true); });
+    form.addEventListener('reset', function () { showStep(1, false); });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (currentStep < steps.length) { goNext(); return; }
       cargo.setCustomValidity(cargo.value.trim() ? '' : 'Descreva a carga para preparar sua cotação.');
       if (!form.reportValidity()) return;
+      track('Cotação: enviada', { servico: service.value, local: 'formulário' });
       var data = getQuoteData();
       var lines = ['Olá, Luis Antonio! Vim pelo site da J.A Logística e gostaria de uma cotação.', ''];
       if (data.name) lines.push('Nome: ' + data.name);
@@ -91,6 +136,7 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     });
     syncService();
+    showStep(1, false);
     form.hidden = false;
   }
 
