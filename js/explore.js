@@ -60,7 +60,8 @@
     });
     selectRegion('nordeste');
     coverage.querySelector('.coverage-controls').hidden = false;
-    coverage.querySelector('.coverage-quote').addEventListener('click', function (event) {
+    var coverageQuote = coverage.querySelector('.coverage-quote');
+    if (coverageQuote) coverageQuote.addEventListener('click', function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       var field = document.getElementById('quoteService');
       // Wait for native anchor navigation before moving keyboard focus into the form.
