@@ -336,3 +336,13 @@
   if (!draft || !draft.content || /(^|\.)jalogisticas\.com$/.test(location.hostname)) return;
   draft.parentNode.insertBefore(draft.content.cloneNode(true), draft);
 })();
+
+/* One orange button per screen: while the hero's own button is in view, the header one is an outline. */
+(function () {
+  'use strict';
+  var heroButton = document.querySelector('.hero-ctas .btn-primary');
+  if (!heroButton || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    document.documentElement.classList.toggle('hero-cta-visible', entries[entries.length - 1].isIntersecting);
+  }).observe(heroButton);
+})();
