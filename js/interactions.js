@@ -337,12 +337,20 @@
   draft.parentNode.insertBefore(draft.content.cloneNode(true), draft);
 })();
 
-/* One orange button per screen: while the hero's own button is in view, the header one is an outline. */
+/* One orange button per screen. While the hero's own button is in view the header shows a plain link and the
+   floating WhatsApp waits; beside the quote form and the container sales button the header one is an outline. */
 (function () {
   'use strict';
+  var root = document.documentElement;
   var heroButton = document.querySelector('.hero-ctas .btn-primary');
-  if (!heroButton || !('IntersectionObserver' in window)) return;
+  if (!heroButton || !('IntersectionObserver' in window)) { root.classList.remove('hero-cta-visible'); return; }
   new IntersectionObserver(function (entries) {
-    document.documentElement.classList.toggle('hero-cta-visible', entries[entries.length - 1].isIntersecting);
+    root.classList.toggle('hero-cta-visible', entries[entries.length - 1].isIntersecting);
   }).observe(heroButton);
+  var visible = new Set();
+  var sections = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { visible[entry.isIntersecting ? 'add' : 'delete'](entry.target); });
+    root.classList.toggle('section-cta-visible', visible.size > 0);
+  }, { rootMargin: '-90px 0px 0px 0px' });
+  document.querySelectorAll('.container-offer-contact, .quote-nav').forEach(function (element) { sections.observe(element); });
 })();

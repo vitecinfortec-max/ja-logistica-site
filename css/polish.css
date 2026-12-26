@@ -412,13 +412,13 @@ main > section#sobre { padding-top: 72px; padding-bottom: 72px; }
 
 /* ---------- 42. Fluid page: width, margins, type and gaps follow the screen ---------- */
 /* --u is 1px up to 1500px of window and grows with it from there, so nothing jumps between monitors; --t is the same idea for text, at half the pace. */
-:root { --u: clamp(1px, calc(100vw / 1500), 1.55px); --t: clamp(1px, calc(.5px + 100vw / 3000), 1.4px); --sec: clamp(80px, 5vw, 96px); --sec-tight: clamp(48px, 3.4vw, 64px); }
+:root { --u: clamp(1px, calc(100vw / 1500), 1.8px); --t: clamp(1px, calc(.5px + 100vw / 3000), 1.4px); --sec: clamp(80px, 5vw, 96px); --sec-tight: clamp(48px, 3.4vw, 64px); }
 @media (max-width: 760px) { :root { --sec: 60px; --sec-tight: 40px; } }
 main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 @media (max-width: 760px) { main > section#sobre { padding-top: 56px; padding-bottom: 56px; } }
 @media (min-width: 1200px) {
-  /* Same 4% margin each side up to 1826px of window; above that the margin grows slowly (80% of very wide screens). */
-  :root { --container: min(max(min(92vw, 1680px), 80vw), 2200px); }
+  /* 92% of the window up to 1878px, then 90% on any wider screen. */
+  :root { --container: min(92vw, max(1728px, 90vw), 3000px); }
   .container { width: var(--container); max-width: none; padding-left: 0; padding-right: 0; }
   .hero-content { max-width: none; }
 }
@@ -503,8 +503,17 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
 }
 
 /* ---------- 45. One orange button per screen ---------- */
-.hero-cta-visible .site-header .header-quote { border-color: var(--navy); background: transparent; color: var(--navy); }
-.hero-cta-visible .site-header .header-quote:hover { background: var(--navy); color: var(--white); }
+.section-cta-visible .site-header .header-quote { border-color: var(--navy); background: transparent; color: var(--navy); }
+.section-cta-visible .site-header .header-quote:hover { background: var(--navy); color: var(--white); }
+/* Over the hero it is a plain link. It keeps the width of the button, so the menu never moves. */
+.hero-cta-visible .site-header .header-quote { justify-content: flex-end; border-color: transparent; background: transparent; color: var(--navy); padding-right: 0; padding-left: 44px; }
+@media (max-width: 1199px) { .hero-cta-visible .site-header .header-quote { padding-left: 32px; } }
+@media (min-width: 1200px) and (max-width: 1439px) { .hero-cta-visible .site-header .header-quote { padding-left: 36px; } }
+@media (min-width: 1200px) and (max-width: 1279px) { .site-header .brand-logo { height: 48px; } .site-header .header-inner { gap: 16px; } }
+.hero-cta-visible .site-header .header-quote:hover { background: transparent; color: var(--navy); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.whatsapp-float { width: 48px; height: 48px; transition: opacity .2s ease, visibility .2s, transform .2s ease; }
+.whatsapp-float svg { width: 25px; height: 25px; }
+.hero-cta-visible .whatsapp-float { opacity: 0; visibility: hidden; }
 
 /* ---------- 46. Service pages: text follows the screen, questions beside the contact ---------- */
 @media (min-width: 1500px) {
@@ -520,3 +529,39 @@ main > section#sobre { padding-top: var(--sec); padding-bottom: var(--sec); }
   .service-page .faq-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(40px, 5vw, 96px); align-items: start; }
   .service-page .faq-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- 47. Hero photo: tighter frame on the container and the crew at work ---------- */
+.hero-slide img { object-position: 80% 42%; }
+/* On fractional widths the photo left a hairline at its edge, across the title. */
+.hero-overlay { left: -2px; }
+.hero-title .text-accent { white-space: nowrap; }
+@media (max-width: 760px) { .hero-slide img { object-position: 66% center; } }
+
+/* ---------- 48. Contacts: each area has its own mark; only the commercial action is a button ---------- */
+.contact-card { position: relative; }
+.contact-card .contact-icon svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px), (min-width: 1101px) { .contact-card .contact-icon { display: flex; position: absolute; top: 18px; right: 18px; } }
+.contact-commercial .contact-action { margin-top: 12px; padding: 0 16px; border: 1px solid var(--orange); border-radius: 10px; }
+.contact-card.contact-commercial .contact-action { text-decoration: none; }
+.contact-commercial .contact-action:hover { background: rgb(216 121 67 / .16); }
+.contact-card:not(.contact-commercial) .contact-action { text-decoration-color: #5d8791; text-decoration-thickness: 1px; }
+
+/* ---------- 49. Last leftovers: form, map, service cards, sales band, footer ---------- */
+@media (min-width: 901px) {
+  .quote-form:not([hidden]) { display: flex; flex-direction: column; }
+  .quote-form > .quote-privacy { margin-top: auto; margin-bottom: 0; padding-top: 16px; }
+}
+@media (min-width: 1051px) { .coverage-explorer { padding-top: 28px; padding-bottom: 24px; } .coverage-map figcaption > :last-child { margin-bottom: 0; } }
+@media (min-width: 861px) { body:not(.service-page) .section .container-offer { grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); } }
+@media (min-width: 761px) {
+  .service-card { display: flex; flex-direction: column; }
+  .service-card .service-card-copy { flex: 1; display: flex; flex-direction: column; padding-bottom: calc(24 * var(--u)); }
+  .service-card-copy .service-more { margin-top: auto; }
+  .service-card .service-card-copy p { margin-bottom: 18px; }
+}
+@media (min-width: 1200px) {
+  .site-footer .footer-brand { display: flex; flex-direction: row; align-items: center; gap: 24px; align-self: start; }
+  .site-footer .footer-brand img { margin: 0; }
+}
+.sectors-grid li p { min-height: 0; }
+@media (min-width: 1800px) { .sectors-grid li > div { padding-left: 16px; padding-right: 16px; } .sectors-grid li p { font-size: calc(14 * var(--t)); } }
