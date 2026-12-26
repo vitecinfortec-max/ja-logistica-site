@@ -25,7 +25,6 @@
     if (link.closest('.mobile-actionbar')) return 'barra do celular';
     if (link.closest('.site-header')) return 'cabeçalho';
     if (link.closest('.hero')) return 'topo';
-    if (link.closest('.closing-band')) return 'chamada final';
     if (link.closest('.site-footer')) return 'rodapé';
     if (link.parentElement === document.body) return 'botão flutuante';
     var section = link.closest('section[id], aside[id]');

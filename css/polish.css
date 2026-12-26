@@ -84,3 +84,30 @@
   .quote-nav { flex-direction: column-reverse; align-items: stretch; }
   .quote-nav .quote-back { justify-content: center; }
 }
+
+/* ---------- 7. Tablets get the phone action bar; the floating button stays on desktop ---------- */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .whatsapp-float { display: none; }
+  body { padding-bottom: 64px; }
+  .mobile-actionbar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; padding-bottom: env(safe-area-inset-bottom);
+    background: var(--navy-deep); box-shadow: 0 -8px 20px -12px rgba(0, 0, 0, .4);
+  }
+  .mobile-action {
+    display: flex; flex: 1; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px;
+    border-right: 1px solid rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .85); font-size: 15px; font-weight: 600;
+  }
+  .mobile-action:last-child { border-right: none; }
+  .mobile-action svg { width: 20px; height: 20px; fill: currentColor; }
+}
+
+/* ---------- 8. Keyboard and touch ---------- */
+/* A ring for every control that sets none of its own (zero specificity, so existing rings win). */
+:where(a, button, summary, select, input, textarea, [tabindex]):focus-visible { outline: 3px solid var(--focus-ring, var(--orange)); outline-offset: 3px; }
+.resource-preview:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.coverage-region:focus-visible .coverage-state { stroke: var(--orange); stroke-width: 3; }
+.coverage-terminal:focus-visible .coverage-callout { stroke: var(--orange); stroke-width: 3; }
+/* Touch targets at least 44px tall */
+.service-card-link { display: inline-block; padding: 9px 0; margin: -9px 0; }
+.coverage-contact { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-email, .footer-contact a, .showcase-toolbar button { min-height: 44px; }
