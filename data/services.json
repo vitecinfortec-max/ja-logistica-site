@@ -10,14 +10,14 @@
     "intro": "Cargas com peso e dimensões especiais exigem atenção ao veículo, ao percurso e à preparação da operação. Conte com nossa estrutura para planejar o transporte junto ao comercial.",
     "tag": "Nordeste e parte da região Norte",
     "hero": {
-      "file": "carregamento-caminhao",
+      "file": "carregamento-caminhao-v2",
       "width": 950,
       "height": 534,
       "alt": "Carreta da J.A Logística transportando uma estrutura metálica",
       "caption": "Transporte de carga especial com equipamentos da nossa frota."
     },
     "detailPhoto": {
-      "file": "transporte-bobinas",
+      "file": "transporte-bobinas-v2",
       "width": 1600,
       "height": 900,
       "variants": [
@@ -94,7 +94,7 @@
     "intro": "Frota própria para conectar os pontos da sua operação. Realizamos transporte de contêineres e de carga geral com lotação completa, com atendimento a partir de Caucaia (CE).",
     "tag": "Nordeste e parte da região Norte",
     "hero": {
-      "file": "bobinas-aco",
+      "file": "bobinas-aco-v2",
       "width": 950,
       "height": 495,
       "alt": "Caminhões da frota da J.A Logística no terminal",
@@ -187,14 +187,14 @@
     "intro": "Espaço para receber sua carga e apoiar a programação da operação. Nosso terminal reúne armazém coberto, armazenagem de carga geral e depot de contêineres vazios.",
     "tag": "Terminal no Distrito Industrial de Caucaia",
     "hero": {
-      "file": "armazem-paletes",
+      "file": "armazem-paletes-v2",
       "width": 950,
       "height": 712,
       "alt": "Carga paletizada armazenada no armazém coberto da J.A Logística",
       "caption": "Armazém coberto para receber e organizar cargas."
     },
     "detailPhoto": {
-      "file": "armazem-granel",
+      "file": "armazem-granel-v2",
       "width": 900,
       "height": 900,
       "alt": "Carga a granel armazenada no interior de um galpão",
@@ -256,13 +256,12 @@
     ],
     "heroGallery": [
       {
-        "file": "armazenagem-big-bags",
-        "width": 1600,
-        "height": 1200,
+        "file": "armazenagem-big-bags-v2",
+        "width": 1280,
+        "height": 960,
         "variants": [
           640,
-          1280,
-          1600
+          1280
         ],
         "alt": "Big bags organizados sobre paletes no interior do armazém coberto",
         "caption": "Armazenagem de cargas em big bags no galpão."
@@ -280,14 +279,14 @@
     "intro": "Da retirada do contêiner à preparação para o próximo transporte, atendemos as etapas de movimentação da carga no terminal, com empilhadeiras próprias de 2,5 e 7 toneladas.",
     "tag": "Terminal no Distrito Industrial de Caucaia",
     "hero": {
-      "file": "container-carga",
-      "width": 803,
-      "height": 492,
+      "file": "container-carga-v2",
+      "width": 693,
+      "height": 390,
       "alt": "Contêiner aberto com carga preparada e acondicionada para transporte",
       "caption": "Preparação e carregamento de cargas em contêineres."
     },
     "detailPhoto": {
-      "file": "carregamento-portuario",
+      "file": "carregamento-portuario-v2",
       "width": 950,
       "height": 534,
       "alt": "Carreta carregada com volumes acondicionados para transporte",
