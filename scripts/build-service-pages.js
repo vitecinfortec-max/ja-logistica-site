@@ -18,6 +18,8 @@ function extract(pattern, description) {
   if (!match) throw new Error('Trecho compartilhado não encontrado: ' + description);
   return match[0];
 }
+// The home page starts with its quiet header button; pages without that hero must not.
+const sharedHead = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7).replace(",'hero-cta-visible'", '');
 function rebase(html) {
   return html.replace(/(href|src)="(assets|css|js)\//g, '$1="/$2/')
     .replace(/href="#(diferenciais|sobre|servicos|venda-conteineres|cobertura|clientes|contato|cotacao)"/g, 'href="/#$1"');
@@ -61,7 +63,7 @@ for (const service of services) {
   const quote = '/?servico=' + service.slug + '#cotacao';
   const whatsapp = 'https://wa.me/5585991753831?text=' + encodeURIComponent(
     'Olá, Luis Antonio! Vim pelo site da J.A Logística e gostaria de uma cotação.\n\nServiço: ' + service.name + '\n');
-  let head = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7);
+  let head = sharedHead;
   // Coverage map and gallery filters are only present on the home page.
   // The first-screen layer is home-only; the container band style is for the containers page.
   head = head.replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|first-screen)\.css[^"]*">/g, '');
@@ -141,7 +143,7 @@ for (const service of services) {
   console.log('Gerado: ' + servicePath(service));
 }
 // Not-found page: same header and footer, kept out of the sitemap and of search results.
-const notFoundHead = rebase(home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7)
+const notFoundHead = rebase(sharedHead
   .replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|showcase|first-screen|container-offer)\.css[^"]*">/g, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '')
   .replace(/<link rel="canonical"[^>]*>\n?/, '')
