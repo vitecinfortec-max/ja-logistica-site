@@ -28,7 +28,9 @@
 <meta name="twitter:image" content="https://www.jalogisticas.com/assets/social/ja-logistica-20261108.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font loads without holding the first paint; "Outfit Fallback" (theme-amber.css) keeps line breaks meanwhile. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/css/tokens.css?v=20261108-6">
 <link rel="stylesheet" href="/css/style.css?v=20261108-grupo2">
 <link rel="stylesheet" href="/css/cities.css?v=20261105-polish1">
