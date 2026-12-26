@@ -158,3 +158,44 @@
 .coverage-actions .coverage-quote:hover { background: transparent; color: var(--orange-dark); }
 .coverage-actions .coverage-quote svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: translate .18s ease; }
 .coverage-actions .coverage-quote:hover svg { translate: 3px 0; }
+
+/* ---------- 14. Rhythm: one section spacing, one h2 size ---------- */
+main > section[id]:not(.hero):not(.stats-band) { padding-top: 96px; padding-bottom: 96px; }
+body:not(.service-page) main h2.section-title, #containerSalesTitle, #coverageTitle, #quoteTitle {
+  font-size: clamp(28px, 2.67vw, 38px); line-height: 1.2; letter-spacing: -.02em;
+}
+@media (max-width: 760px) {
+  main > section[id]:not(.hero):not(.stats-band) { padding-top: 64px; padding-bottom: 64px; }
+}
+
+/* ---------- 15. Quote form: the box follows each step instead of stretching to the panel ---------- */
+#cotacao .quote-layout { align-items: start; }
+
+/* ---------- 16. Service rows: copy centred beside the photo ---------- */
+.service-card-copy { justify-content: center; }
+.service-card-copy .service-more { margin-top: 24px; }
+
+/* ---------- 17. Sectors: clean photo, title on a solid band below ---------- */
+.sectors-grid li { display: flex; flex-direction: column; aspect-ratio: auto; border-radius: 10px; background: var(--navy-deep); }
+.sectors-grid picture { flex: none; aspect-ratio: 4 / 3; height: auto; overflow: hidden; }
+.sectors-grid li > div { position: static; flex: 1; padding: 20px 22px 24px; background: var(--navy-deep); border-top: 3px solid var(--c-2e7a87, #2e7a87); }
+.sectors-grid h3 { font-size: clamp(20px, 1.6vw, 24px); }
+
+/* ---------- 18. Orange is for actions: the numbers band uses the brand teal ---------- */
+.stats-band .stat-item { border-left-color: #3f97a6; }
+
+/* ---------- 19. Footer: horizontal logo, less empty dark space ---------- */
+.site-footer .footer-brand { flex-direction: column; align-items: flex-start; gap: 18px; }
+.site-footer .footer-brand img { width: 230px; height: auto; }
+@media (max-width: 1199px) { .footer-bottom { padding-bottom: 28px; } }
+
+/* ---------- 20. Phones: client logos three to a row ---------- */
+@media (max-width: 760px) {
+  .clients-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .client-logo { height: 84px; padding: 10px; }
+  .client-logo img, .client-logo img[alt="Norsal"], .client-logo img[alt*="Lotus"] { max-width: 86%; max-height: 44px; }
+}
+
+/* ---------- 21. Photos: one light, shared colour treatment ---------- */
+main picture img { filter: saturate(.92) contrast(1.04); }
+@media (max-width: 760px) { .sectors-grid picture { aspect-ratio: 16 / 9; } }
