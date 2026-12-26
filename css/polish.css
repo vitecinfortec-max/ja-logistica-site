@@ -111,3 +111,22 @@
 .service-card-link { display: inline-block; padding: 9px 0; margin: -9px 0; }
 .coverage-contact { display: inline-flex; align-items: center; min-height: 44px; }
 .contact-email, .footer-contact a, .showcase-toolbar button { min-height: 44px; }
+
+/* ---------- 10. Service pages: same text colours, button and heading scale as the home page ---------- */
+.service-page .service-section-heading > p:last-child, .service-page .service-planning-copy > p:not(.eyebrow),
+.service-page .service-capability p, .service-page .service-location-note p, .service-page .service-checklist p,
+.service-page .service-email { color: #3b4b53; }
+.service-page .service-photo:not(.service-photo-hero) figcaption, .service-page .service-related-link span { color: #55626b; }
+.service-page .service-related-link span { font-size: 12px; }
+.service-page .service-primary {
+  min-height: 52px; padding-top: 10px; padding-bottom: 10px; border: 2px solid transparent; border-radius: 10px;
+  background: var(--orange); color: var(--navy-deep); font-size: 16px; font-weight: 700; box-shadow: none;
+}
+.service-page .service-primary:hover { background: var(--orange-dark); }
+/* One h2 size per page and h3 always below it */
+.service-page main h2, .service-page .service-section-heading h2, .service-page .service-planning-copy h2,
+.service-page .service-related .service-section-heading h2 { font-size: clamp(28px, 2.5vw, 36px); line-height: 1.25; }
+.service-page .service-capability-list h3 { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.3; }
+/* Dark top of the page: a light ring reads there */
+.service-page .service-hero, .service-page .service-intro { --focus-ring: var(--c-ffcb90); }
+.service-page .service-photo-hero figcaption { color: var(--c-b9cdd2); }

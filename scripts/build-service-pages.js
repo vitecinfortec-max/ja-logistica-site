@@ -59,8 +59,8 @@ for (const service of services) {
     'Olá, Luis Antonio! Vim pelo site da J.A Logística e gostaria de uma cotação.\n\nServiço: ' + service.name + '\n');
   let head = home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7);
   // Coverage map and gallery filters are only present on the home page.
-  // First-screen and polish layers are home-only; the container band style is for the containers page.
-  head = head.replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|first-screen|polish)\.css[^"]*">/g, '');
+  // The first-screen layer is home-only; the container band style is for the containers page.
+  head = head.replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|first-screen)\.css[^"]*">/g, '');
   if (service.slug !== 'conteineres') head = head.replace(/\s*<link rel="stylesheet" href="css\/container-offer\.css[^"]*">/, '');
   head = head.replace(/<title>[\s\S]*?<\/title>/, '<title>' + escape(service.metaTitle) + '</title>')
     .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + escape(service.description) + '">')
@@ -138,7 +138,7 @@ for (const service of services) {
 }
 // Not-found page: same header and footer, kept out of the sitemap and of search results.
 const notFoundHead = rebase(home.slice(home.indexOf('<head>'), home.indexOf('</head>') + 7)
-  .replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|showcase)\.css[^"]*">/g, '')
+  .replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|showcase|first-screen|container-offer)\.css[^"]*">/g, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '')
   .replace(/<link rel="canonical"[^>]*>\n?/, '')
   .replace(/<title>[\s\S]*?<\/title>/, '<title>Página não encontrada | J.A Logística</title>')
