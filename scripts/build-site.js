@@ -112,7 +112,7 @@ async function logoTag(tag, height) {
     sizes = '(max-width: 760px) ' + Math.ceil(base * phone) + 'px, clamp(' + Math.ceil(base) + 'px, ' + (base / 15).toFixed(2) + 'vw, ' + Math.ceil(base * 1.8) + 'px)';
   } else {
     base = 230;
-    sizes = attribute(tag, 'sizes') || '(max-width: 1199px) 232px, (max-width: 1999px) 344px, 400px';
+    sizes = attribute(tag, 'sizes') || '(max-width: 1199px) 232px, (max-width: 1560px) 344px, 400px';
   }
   const result = await logo(file, [base, base * 1.5, base * 2]);
   return '<picture class="logo"><source type="image/avif" srcset="' + result.avif + '" sizes="' + sizes + '">' +
