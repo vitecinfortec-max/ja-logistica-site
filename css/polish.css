@@ -620,6 +620,11 @@ picture.logo > source, .services-menu source { display: none; }
 .coverage-legend .legend-terminal { background: #e07b28; }
 [data-view="nordeste"].coverage-map-in-view .coverage-state { animation: none; }
 @media (min-width: 1051px) { .coverage-map > picture img { width: calc(524 * var(--u)); } }
+/* Tablets and mid-size windows: two columns would shrink the names, so the map goes below the text. */
+@media (max-width: 1050px) {
+  .coverage-explorer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .coverage-map { width: 100%; max-width: 640px; justify-self: center; }
+}
 @media (max-width: 700px) {
   /* The map takes the card's whole width, so the names are as large as the drawing allows. */
   .coverage-map > picture { margin-inline: -20px; }
