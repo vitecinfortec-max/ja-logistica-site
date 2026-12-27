@@ -635,3 +635,8 @@ picture.logo > source, .services-menu source { display: none; }
   .coverage-fade .coverage-map > picture img { opacity: 0; transition: opacity .5s ease; }
   .coverage-fade.coverage-map-in-view .coverage-map > picture img { opacity: 1; }
 }
+
+/* ---------- 54. Terminal photo: each frame keeps the door whole and leaves out the blurred strip at the left ---------- */
+@media (max-width: 760px) { .about-photo img { object-position: 64% 50%; } }
+@media (min-width: 761px) and (max-width: 980px) { .about-photo img { object-position: 84% 50%; } }
+@media (min-width: 1500px) { .about-photo img { object-position: 100% 50%; } }
