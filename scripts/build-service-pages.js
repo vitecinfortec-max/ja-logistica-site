@@ -179,7 +179,7 @@ write('privacidade.html', [
   '<main id="topo" tabindex="-1">',
   '  <section class="policy"><div class="container"><div class="policy-body">',
   '    <h1>Política de privacidade</h1>',
-  '    <p>Esta página explica o que acontece com os dados que você informa no site da J.A LOGISTICA LTDA, CNPJ 58.180.321/0001-03.</p>',
+  '    <p>Esta página explica o que acontece com os dados que você informa no site da J.A LOGISTICA LTDA, CNPJ 58.180.321/0001-03, com terminal na Rodovia CE 155, 16.226, Distrito Industrial, Caucaia (CE).</p>',
   '    <h2>O que o formulário de cotação pede</h2>',
   '    <ul><li>Serviço desejado e descrição da carga</li><li>Cidades de origem e destino, se você quiser informar</li><li>Seu nome, se você quiser informar</li></ul>',
   '    <h2>Para onde os dados vão</h2>',

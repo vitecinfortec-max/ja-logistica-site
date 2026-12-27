@@ -606,7 +606,6 @@ picture.logo > source, .services-menu source { display: none; }
 .coverage-legend .legend-route { width: 20px; height: 3px; border-radius: 2px; background: #e07b28; }
 .coverage-legend .legend-terminal { background: #e07b28; }
 
-@media (min-width: 1051px) { .coverage-map > picture img { width: calc(524 * var(--u)); } }
 /* Tablets and mid-size windows: two columns would shrink the names, so the map goes below the text. */
 @media (max-width: 1050px) {
   .coverage-explorer { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -632,22 +631,28 @@ picture.logo > source, .services-menu source { display: none; }
 .coverage-map > .coverage-svg { width: 640px; max-width: 100%; height: auto; max-height: none; aspect-ratio: 2552 / 2728; background: #f5f8f8; }
 .coverage-explorer .coverage-details { min-height: 0; }
 .coverage-explorer .coverage-intro { margin-bottom: 18px; }
-.coverage-copy h2, .coverage-explorer .coverage-intro { text-wrap: balance; }
+.coverage-copy h2 { text-wrap: balance; }
+.coverage-explorer .coverage-intro { max-width: none; text-wrap: pretty; }
 @media (min-width: 1051px) {
-  /* The legend goes under the text, so the map alone sets the height of the card. */
-  .coverage-explorer { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 20px 56px; align-items: start; padding-block: 28px; }
-  .coverage-map { display: contents; }
-  .coverage-copy { grid-area: 1 / 1; align-self: center; }
-  .coverage-map > picture { grid-area: 1 / 2 / 3 / 3; }
-  .coverage-map > picture img { width: calc(490 * var(--u)); max-height: none; }
-  .coverage-map > figcaption { grid-area: 2 / 1; margin: 0; padding: 0; }
-  .coverage-legend { justify-content: flex-start; }
+  /* Both columns fill the row: the map frame or the two cards take up any difference, so they end on the same line. */
+  .coverage-explorer { grid-template-columns: minmax(0, 1fr) calc(440px + 90 * var(--u)); gap: 40px; align-items: stretch; padding-block: 32px; }
+  .coverage-copy { display: flex; flex-direction: column; }
+  .coverage-copy .coverage-details { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; }
+  .coverage-map { display: flex; flex-direction: column; }
+  .coverage-map > picture { position: relative; flex: 1 0 auto; width: 100%; aspect-ratio: 2552 / 2728; }
+  .coverage-map > picture img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .coverage-map > figcaption { margin: 14px 0 0; padding: 0; }
+  .coverage-legend { justify-content: flex-start; gap: 6px 14px; }
 }
 @media (max-width: 700px) {
   .coverage-explorer { gap: 18px; }
   .coverage-explorer .coverage-details { padding: 14px 16px; }
 
 }
+
+/* The services column has a title like the others. */
+.footer-nav h2 { margin: 0 0 20px; color: var(--white); font-size: 16px; line-height: 1.5; }
+@media (max-width: 760px) { .site-footer .footer-nav h2 { grid-column: 1 / -1; margin-bottom: 6px; } }
 
 /* ---------- 56. Privacy policy page and its links ---------- */
 .quote-privacy a, .footer-bottom a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -669,9 +674,11 @@ picture.logo > source, .services-menu source { display: none; }
 .coverage-states abbr { min-width: 40px; padding: 5px 9px; border: 1px solid var(--c-c6d9e0); border-radius: 6px; background: var(--c-edf5f6); color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; }
 .coverage-explorer .coverage-other-regions { margin-top: 12px; border-left-color: #226c76; }
 .coverage-other-regions h3 { font-size: 18px; }
-.coverage-other-regions a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .coverage-map > picture img { width: calc(524 * var(--u)); }
-  .coverage-explorer { column-gap: 32px; row-gap: 14px; }
-  .coverage-legend { gap: 8px 12px; }
-}
+.coverage-cta { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin-top: 12px; padding: 8px 16px; border: 1px solid var(--navy); border-radius: 9px; color: var(--navy); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
+.coverage-cta:hover { background: var(--navy); color: var(--white); }
+.coverage-cta:focus-visible { outline: 3px solid var(--c-327f92); outline-offset: 3px; }
+.coverage-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; }
+.coverage-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.coverage-facts dt { color: #3b4b53; font-size: 13px; line-height: 1.45; }
+.coverage-facts dd { margin: 0; color: var(--navy); font-size: 22px; font-weight: 700; line-height: 1.3; }
+@media (max-width: 480px) { .coverage-facts dd { font-size: 18px; } }
