@@ -4,18 +4,9 @@
 
 A página inicial oferece um mapa de cobertura e filtros na galeria de operações. O restante do layout, incluindo a abertura do site, permanece como aprovado.
 
-O mapa distingue o Nordeste, a região Norte sob consulta e o terminal em Caucaia–CE. A região Norte inteira aparece hachurada apenas como referência regional: **a empresa atende parte da região Norte**, e o texto exige consulta da rota. Não existe lista de estados do Norte com atendimento garantido. Os demais estados aparecem apenas como contexto geográfico.
+A seção mostra sempre o mapa do Nordeste, uma imagem pronta entregue pelo cliente (`assets/img/mapa-nordeste-caucaia-estados.png`). Desde 27/12/2026 não há abas nem mapa desenhado em SVG: os nove estados aparecem como selos, e o bloco "Demais regiões · Sob consulta" leva ao WhatsApp do comercial.
 
-Os controles acima do painel e as regiões do mapa selecionam a mesma informação. O botão de consulta leva ao formulário sem alterar serviço, origem ou destino já preenchidos. O marcador usa as coordenadas cadastradas no JSON-LD da página inicial; a geometria simplificada e a projeção servem para apresentação, não para navegação.
-
-## Base geográfica
-
-- Fonte: Instituto Brasileiro de Geografia e Estatística (IBGE), API de Malhas, versão 3.
-- Documentação: https://servicodados.ibge.gov.br/api/docs/malhas?versao=3
-- Consulta em 05/10/2026: https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&intrarregiao=UF&qualidade=minima
-- Cópia local: `data/geo/br-uf-simplified.geojson`, com 27 unidades da federação.
-- Geração: `scripts/build-coverage-map.js` converte a cópia local em SVG entre os marcadores `COVERAGE_MAP_START` e `COVERAGE_MAP_END` da página inicial.
-- Não há consulta ao IBGE, serviço de mapas ou geolocalização durante a visita. O SVG tem descrição textual e atribuição visível.
+A base geográfica do mapa é do IBGE, com crédito abaixo da legenda.
 
 ## Galeria
 
@@ -43,7 +34,6 @@ A mesma foto pode aparecer em categorias diferentes; os totais de categorias nã
 - Após editar o mapa ou os elementos compartilhados, executar:
 
 ```sh
-node scripts/build-coverage-map.js
 node scripts/build-service-pages.js
 ```
 

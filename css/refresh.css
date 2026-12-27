@@ -17,7 +17,7 @@ h1, h2, h3, h4, .section-title, .hero-title, .stat-number { font-stretch: 82%; }
 .service-photo picture, .service-carousel-stage, .services-menu-card img { border-radius: 6px; }
 .btn, .hero-ctas .btn, .service-quote, .service-primary, .container-sales-whatsapp, .container-preview-trigger,
 .coverage-quote, .quote-submit, .quote-direct, .directions-link, .resource-download, .header-quote,
-.gallery-filter, [data-coverage-select] { border-radius: 6px; }
+.gallery-filter { border-radius: 6px; }
 .btn-primary, .header-quote { box-shadow: none; }
 .service-card .service-quote, .service-card .service-quote:hover { background: var(--navy); }
 .about-section, .contact-section { background: var(--navy-deep); }

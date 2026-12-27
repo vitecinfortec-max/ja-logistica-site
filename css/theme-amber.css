@@ -46,4 +46,4 @@ h1, h2, h3, h4, .section-title, .hero-title, .stat-number { font-stretch: normal
 .service-capability, .container-showcase, .services-menu, .services-menu-card { border-radius: 12px; box-shadow: var(--theme-shadow); }
 .btn, .hero-ctas .btn, .service-quote, .service-primary, .container-sales-whatsapp, .container-preview-trigger,
 .coverage-quote, .quote-submit, .quote-direct, .directions-link, .resource-download, .header-quote,
-.gallery-filter, [data-coverage-select] { border-radius: 10px; }
+.gallery-filter { border-radius: 10px; }

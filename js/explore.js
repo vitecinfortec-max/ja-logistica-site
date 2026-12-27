@@ -3,82 +3,6 @@
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var coverage = document.querySelector('.coverage-explorer');
   if (coverage) {
-    var regions = {
-      nordeste: {
-        label: 'Nossa área de atendimento',
-        title: 'Atendimento no Nordeste',
-        text: 'Informe a origem, o destino e o serviço para consultar a disponibilidade da sua operação.',
-        note: 'AL, BA, CE, MA, PB, PE, PI, RN e SE'
-      },
-      norte: {
-        label: 'Disponibilidade por rota',
-        title: 'Norte: consulte sua rota',
-        text: 'Atendemos parte da região. Informe as cidades de origem e destino para confirmar a sua rota.',
-        note: 'Disponibilidade mediante consulta ao comercial.'
-      },
-      terminal: {
-        label: 'Nossa base de operação',
-        title: 'Terminal em Caucaia (CE)',
-        text: 'Rodovia CE 155, 16.226. Armazenagem, movimentação de cargas e apoio ao transporte.',
-        note: 'Em frente à fábrica do Cimento Apodi.'
-      }
-    };
-    var controls = Array.from(coverage.querySelectorAll('[data-coverage-select]'));
-    var mapTargets = Array.from(coverage.querySelectorAll('[data-coverage-target]'));
-    var fields = {
-      label: document.getElementById('coverageDetailLabel'),
-      title: document.getElementById('coverageDetailTitle'),
-      text: document.getElementById('coverageDetailText'),
-      note: document.getElementById('coverageDetailNote')
-    };
-    var activeRegion = '';
-    // The Nordeste is the finished picture (css/polish.css, 53); the drawn map serves the other two views.
-    // Same proportion as the picture, so the three views fill the same frame.
-    var views = { nordeste: '300 47 281 300', terminal: '300 47 281 300', norte: '5 -40 575 615' };
-    function selectRegion(key) {
-      if (!regions[key] || key === activeRegion) return;
-      activeRegion = key;
-      coverage.setAttribute('data-view', key);
-      coverage.querySelector('.coverage-svg').setAttribute('viewBox', views[key]);
-      coverage.querySelector('.coverage-svg').setAttribute('data-view', key);
-      Object.keys(fields).forEach(function (field) { fields[field].textContent = regions[key][field]; });
-      controls.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.coverageSelect === key)); });
-      mapTargets.forEach(function (target) { target.setAttribute('aria-pressed', String(target.dataset.coverageTarget === key)); });
-    }
-    // Choosing the Nordeste on the drawn map hides it, so keyboard focus moves to the matching button.
-    function chooseOnMap(target) {
-      var key = target.dataset.coverageTarget;
-      selectRegion(key);
-      if (key === 'nordeste') controls.find(function (button) { return button.dataset.coverageSelect === key; }).focus({ preventScroll: true });
-    }
-    controls.forEach(function (button) {
-      button.setAttribute('aria-controls', 'coverageDetails');
-      button.addEventListener('click', function () { selectRegion(button.dataset.coverageSelect); });
-    });
-    // The static image becomes an accessible group only when keyboard controls are ready.
-    var svg = coverage.querySelector('.coverage-svg');
-    svg.setAttribute('role', 'group');
-    mapTargets.forEach(function (target) {
-      target.setAttribute('role', 'button');
-      target.setAttribute('tabindex', '0');
-      target.setAttribute('aria-controls', 'coverageDetails');
-      target.addEventListener('click', function () { chooseOnMap(target); });
-      target.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          chooseOnMap(target);
-        }
-      });
-    });
-    selectRegion('nordeste');
-    coverage.querySelector('.coverage-controls').hidden = false;
-    var coverageQuote = coverage.querySelector('.coverage-quote');
-    if (coverageQuote) coverageQuote.addEventListener('click', function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      var field = document.getElementById('quoteService');
-      // Wait for native anchor navigation before moving keyboard focus into the form.
-      if (field && !field.closest('[hidden]')) window.requestAnimationFrame(function () { field.focus({ preventScroll: true }); });
-    });
     if ('IntersectionObserver' in window) {
       coverage.classList.add('coverage-fade');
       var mapObserver = new IntersectionObserver(function (entries) {
@@ -86,7 +10,7 @@
         coverage.classList.add('coverage-map-in-view');
         mapObserver.disconnect();
       }, { threshold: .2 });
-      mapObserver.observe(svg);
+      mapObserver.observe(coverage.querySelector('.coverage-map picture'));
     } else coverage.classList.add('coverage-map-in-view');
   }
 
