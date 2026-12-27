@@ -603,3 +603,30 @@ picture.logo, .services-menu picture { display: contents; }
 main picture.logo img { filter: none; }
 /* Without this, <source> would take a cell of its own in those grids. */
 picture.logo > source, .services-menu source { display: none; }
+
+/* ---------- 53. Coverage: the finished Nordeste map (picture) and the drawn map for the other two views ---------- */
+.coverage-map { display: grid; justify-items: center; }
+.coverage-map > picture, .coverage-map > .coverage-svg { grid-area: 1 / 1; align-self: center; }
+.coverage-map > figcaption { grid-row: 2; display: grid; justify-self: stretch; }
+/* Both views stay in the same cell, so changing tabs never moves the page. */
+.coverage-map > picture.coverage-nordeste { display: block; }
+.coverage-map > picture img { display: block; width: 640px; max-width: 100%; height: auto; max-height: none; border-radius: 10px; filter: none; }
+.coverage-legend { grid-area: 1 / 1; align-content: start; }
+[data-view="nordeste"] .coverage-outros, [data-view="nordeste"] .coverage-svg,
+.coverage-explorer:not([data-view="nordeste"]) .coverage-nordeste { visibility: hidden; }
+.coverage-legend.coverage-nordeste { justify-content: center; }
+.legend-northeast { background: #226c76; }
+.coverage-legend .legend-route { width: 20px; height: 3px; border-radius: 2px; background: #e07b28; }
+.coverage-legend .legend-terminal { background: #e07b28; }
+[data-view="nordeste"].coverage-map-in-view .coverage-state { animation: none; }
+@media (min-width: 1051px) { .coverage-map > picture img { width: calc(524 * var(--u)); } }
+@media (max-width: 700px) {
+  /* The map takes the card's whole width, so the names are as large as the drawing allows. */
+  .coverage-map > picture { margin-inline: -20px; }
+  .coverage-map > picture img { border-radius: 0; }
+  .coverage-legend.coverage-nordeste { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coverage-fade .coverage-map > picture img { opacity: 0; transition: opacity .5s ease; }
+  .coverage-fade.coverage-map-in-view .coverage-map > picture img { opacity: 1; }
+}

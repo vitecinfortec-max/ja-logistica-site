@@ -32,16 +32,23 @@
       note: document.getElementById('coverageDetailNote')
     };
     var activeRegion = '';
-    // The map opens on the Nordeste; choosing the Norte widens it to show the whole region.
+    // The Nordeste is the finished picture (css/polish.css, 53); the drawn map serves the other two views.
     var views = { nordeste: '230 40 390 310', terminal: '230 40 390 310', norte: '0 10 620 493' };
     function selectRegion(key) {
       if (!regions[key] || key === activeRegion) return;
       activeRegion = key;
+      coverage.setAttribute('data-view', key);
       coverage.querySelector('.coverage-svg').setAttribute('viewBox', views[key]);
       coverage.querySelector('.coverage-svg').setAttribute('data-view', key);
       Object.keys(fields).forEach(function (field) { fields[field].textContent = regions[key][field]; });
       controls.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.coverageSelect === key)); });
       mapTargets.forEach(function (target) { target.setAttribute('aria-pressed', String(target.dataset.coverageTarget === key)); });
+    }
+    // Choosing the Nordeste on the drawn map hides it, so keyboard focus moves to the matching button.
+    function chooseOnMap(target) {
+      var key = target.dataset.coverageTarget;
+      selectRegion(key);
+      if (key === 'nordeste') controls.find(function (button) { return button.dataset.coverageSelect === key; }).focus({ preventScroll: true });
     }
     controls.forEach(function (button) {
       button.setAttribute('aria-controls', 'coverageDetails');
@@ -54,11 +61,11 @@
       target.setAttribute('role', 'button');
       target.setAttribute('tabindex', '0');
       target.setAttribute('aria-controls', 'coverageDetails');
-      target.addEventListener('click', function () { selectRegion(target.dataset.coverageTarget); });
+      target.addEventListener('click', function () { chooseOnMap(target); });
       target.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          selectRegion(target.dataset.coverageTarget);
+          chooseOnMap(target);
         }
       });
     });
@@ -72,6 +79,7 @@
       if (field && !field.closest('[hidden]')) window.requestAnimationFrame(function () { field.focus({ preventScroll: true }); });
     });
     if ('IntersectionObserver' in window) {
+      coverage.classList.add('coverage-fade');
       var mapObserver = new IntersectionObserver(function (entries) {
         if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
         coverage.classList.add('coverage-map-in-view');
