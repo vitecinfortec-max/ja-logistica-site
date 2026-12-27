@@ -687,3 +687,6 @@ picture.logo > source, .services-menu source { display: none; }
 /* All six frames take this photo's own ratio (1600 x 896), so the row stays even; the hover zoom would hide its edges. */
 .sectors-grid picture { aspect-ratio: 1600 / 896; }
 .sectors-grid li:hover img[src*="operacao-bobinas"] { scale: 1; }
+
+/* ---------- 59. Containers page, quote section: the whole photo, never cropped ---------- */
+.service-planning-visual .service-photo :is(picture:has(img[src*="operacao-scania"]), img[src*="operacao-scania"]) { max-height: none; }
