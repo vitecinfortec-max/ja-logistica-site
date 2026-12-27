@@ -687,4 +687,3 @@ picture.logo > source, .services-menu source { display: none; }
 /* All six frames take this photo's own ratio (1600 x 896), so the row stays even; the hover zoom would hide its edges. */
 .sectors-grid picture { aspect-ratio: 1600 / 896; }
 .sectors-grid li:hover img[src*="operacao-bobinas"] { scale: 1; }
-.service-planning-visual .service-photo picture:has(img[src*="operacao-bobinas"]), .service-planning-visual .service-photo img[src*="operacao-bobinas"] { max-height: none; }
