@@ -2,7 +2,7 @@
 
 Mês de referência: ____ / ______
 
-## 1. Visitas (Vercel → projeto → Analytics)
+## 1. Visitas (só se o Analytics for ativado na Vercel; hoje o site não mede visitas)
 | Indicador | Este mês | Mês anterior |
 |---|---|---|
 | Visitantes | | |

@@ -47,7 +47,7 @@
     var line = header.getBoundingClientRect().bottom + Math.min(180, window.innerHeight * .2);
     navItems.forEach(function (item) {
       var rect = item.section && item.section.getBoundingClientRect();
-      var current = servicePage ? item.url.hash === '#servicos' : Boolean(rect && rect.top <= line && rect.bottom > line);
+      var current = servicePage ? item.url.hash === '#servicos' && location.pathname.indexOf('/servicos/') === 0 : Boolean(rect && rect.top <= line && rect.bottom > line);
       item.link.classList.toggle('is-current', current);
       if (current) item.link.setAttribute('aria-current', servicePage ? 'true' : 'location');
       else item.link.removeAttribute('aria-current');

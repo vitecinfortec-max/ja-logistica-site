@@ -81,7 +81,6 @@
     var nextButton = form.querySelector('.quote-next');
     var submitButton = form.querySelector('.quote-submit');
     var currentStep = 1;
-    function track(name, data) { if (window.jaTrack) window.jaTrack(name, data); }
     function stepIsValid(step) {
       if (step === 2) cargo.setCustomValidity(cargo.value.trim() ? '' : 'Descreva a carga para preparar sua cotação.');
       var fields = Array.from(steps[step - 1].querySelectorAll('input, select, textarea')).filter(function (field) { return !field.disabled; });
@@ -109,8 +108,6 @@
     }
     function goNext() {
       if (!stepIsValid(currentStep)) return;
-      if (currentStep === 1) track('Cotação: etapa', { etapa: '1 serviço', servico: service.value });
-      if (currentStep === 2) track('Cotação: etapa', { etapa: '2 rota e carga', servico: service.value });
       showStep(Math.min(currentStep + 1, steps.length), true);
     }
     nextButton.addEventListener('click', goNext);
@@ -121,7 +118,6 @@
       if (currentStep < steps.length) { goNext(); return; }
       cargo.setCustomValidity(cargo.value.trim() ? '' : 'Descreva a carga para preparar sua cotação.');
       if (!form.reportValidity()) return;
-      track('Cotação: enviada', { servico: service.value, local: 'formulário' });
       var data = getQuoteData();
       var lines = ['Olá, Luis Antonio! Vim pelo site da J.A Logística e gostaria de uma cotação.', ''];
       if (data.name) lines.push('Nome: ' + data.name);

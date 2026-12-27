@@ -7,19 +7,19 @@
       nordeste: {
         label: 'Nossa área de atendimento',
         title: 'Atendimento no Nordeste',
-        text: 'Atendemos a região Nordeste. Informe a origem, o destino e o serviço para consultar a disponibilidade da sua operação.',
+        text: 'Informe a origem, o destino e o serviço para consultar a disponibilidade da sua operação.',
         note: 'AL, BA, CE, MA, PB, PE, PI, RN e SE'
       },
       norte: {
         label: 'Disponibilidade por rota',
-        title: 'Região Norte: consulte sua rota',
-        text: 'Atendemos parte da região Norte. Informe as cidades de origem e destino para confirmar se sua rota é atendida.',
+        title: 'Norte: consulte sua rota',
+        text: 'Atendemos parte da região. Informe as cidades de origem e destino para confirmar a sua rota.',
         note: 'Disponibilidade mediante consulta ao comercial.'
       },
       terminal: {
         label: 'Nossa base de operação',
         title: 'Terminal em Caucaia (CE)',
-        text: 'Rodovia CE 155, 16.226 · Distrito Industrial. Estrutura para armazenagem e movimentação de cargas, com apoio às operações de transporte.',
+        text: 'Rodovia CE 155, 16.226. Armazenagem, movimentação de cargas e apoio ao transporte.',
         note: 'Em frente à fábrica do Cimento Apodi.'
       }
     };
@@ -33,7 +33,8 @@
     };
     var activeRegion = '';
     // The Nordeste is the finished picture (css/polish.css, 53); the drawn map serves the other two views.
-    var views = { nordeste: '230 40 390 310', terminal: '230 40 390 310', norte: '0 10 620 493' };
+    // Same proportion as the picture, so the three views fill the same frame.
+    var views = { nordeste: '300 47 281 300', terminal: '300 47 281 300', norte: '5 -40 575 615' };
     function selectRegion(key) {
       if (!regions[key] || key === activeRegion) return;
       activeRegion = key;

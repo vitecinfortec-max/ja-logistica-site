@@ -91,7 +91,7 @@ O gerador também cria `404.html`, com o cabeçalho e o rodapé do site e `noind
 
 ## Medição de resultados
 
-- **Visitas:** `index.html` carrega o Vercel Web Analytics (sem cookies) apenas em `jalogisticas.com` e nas prévias `*.vercel.app`. Ele precisa estar ativado no painel da Vercel (projeto → Analytics).
+- **Visitas:** o site não carrega ferramenta de métricas. O Vercel Web Analytics foi retirado em 27/12/2026 porque não estava ativo no painel e gerava um erro 404. Se for ativado um dia, é preciso recolocar o script e rever `/privacidade`.
 - **Contatos:** ao clicar em qualquer link de WhatsApp, `js/main.js` acrescenta à mensagem a linha "(Origem no site: página · bloco)"; o formulário de cotação acrescenta "(Origem no site: formulário de cotação)". O comercial conta as conversas buscando "Origem no site".
 - **Relatório:** o modelo para enviar ao cliente está em [docs/relatorio-mensal.md](docs/relatorio-mensal.md).
 

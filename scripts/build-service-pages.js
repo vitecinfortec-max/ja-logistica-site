@@ -159,5 +159,43 @@ write('404.html', [
   '</main>', sharedFooter, sharedActions, sharedMainScript, '</body>', '</html>', ''
 ].join('\n'));
 console.log('Gerado: /404');
+// Privacy policy: says only what the site really does with the quote form.
+const policyTitle = 'Política de privacidade | J.A Logística';
+const policyText = 'O que o formulário de cotação da J.A Logística coleta, para onde os dados vão e como pedir a exclusão.';
+const policyUrl = origin + '/privacidade';
+const policyHead = rebase(sharedHead
+  .replace(/\s*<link rel="stylesheet" href="css\/(?:explore|operations|showcase|first-screen|container-offer)\.css[^"]*">/g, '')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '')
+  .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + policyUrl + '">')
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>' + policyTitle + '</title>')
+  .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + policyText + '">')
+  .replace(/(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*"/g, '$1' + policyTitle + '"')
+  .replace(/(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*"/g, '$1' + policyText + '"')
+  .replace(/(<meta property="og:url" content=")[^"]*"/, '$1' + policyUrl + '"'));
+write('privacidade.html', [
+  '<!DOCTYPE html>',
+  '<!-- Gerado por scripts/build-service-pages.js. -->',
+  '<html lang="pt-BR">', policyHead, '<body class="service-page">', sharedHeader,
+  '<main id="topo" tabindex="-1">',
+  '  <section class="policy"><div class="container"><div class="policy-body">',
+  '    <h1>Política de privacidade</h1>',
+  '    <p>Esta página explica o que acontece com os dados que você informa no site da J.A LOGISTICA LTDA, CNPJ 58.180.321/0001-03.</p>',
+  '    <h2>O que o formulário de cotação pede</h2>',
+  '    <ul><li>Serviço desejado e descrição da carga</li><li>Cidades de origem e destino, se você quiser informar</li><li>Seu nome, se você quiser informar</li></ul>',
+  '    <h2>Para onde os dados vão</h2>',
+  '    <p>O site não armazena esses dados. Ao concluir, o formulário monta uma mensagem e abre o WhatsApp. Ela só chega à nossa equipe quando você toca em enviar.</p>',
+  '    <p>A mensagem também indica em que parte do site você clicou. Depois do envio, recebemos o seu número, e a conversa fica no WhatsApp.</p>',
+  '    <h2>Para que usamos</h2>',
+  '    <p>Usamos as informações para responder ao seu contato, preparar a cotação e combinar o serviço.</p>',
+  '    <h2>Com quem são compartilhados</h2>',
+  '    <p>A mensagem passa pelo WhatsApp, que segue a política de privacidade dele. O site é hospedado pela Vercel, que pode registrar dados técnicos de acesso, como o endereço IP. O site não usa cookies nem ferramentas de publicidade.</p>',
+  '    <h2>Como pedir acesso, correção ou exclusão</h2>',
+  '    <p>Escreva para <a href="mailto:luis.antonio@jalogisticas.com">luis.antonio@jalogisticas.com</a> ou ligue para <a href="tel:+5585991753831">(85) 9 9175-3831</a>. Informe o número de WhatsApp usado no contato para localizarmos a conversa.</p>',
+  '    <p>Atualizada em 27 de dezembro de 2026.</p>',
+  '    <a class="btn btn-primary" href="/#cotacao">Solicitar cotação</a>',
+  '  </div></div></section>',
+  '</main>', sharedFooter, sharedActions, sharedMainScript, '</body>', '</html>', ''
+].join('\n'));
+console.log('Gerado: /privacidade');
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['/', ...services.map(servicePath)].map(route => '  <url><loc>' + origin + route + '</loc><lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+  ['/', ...services.map(servicePath), '/privacidade'].map(route => '  <url><loc>' + origin + route + '</loc><lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod></url>').join('\n') + '\n</urlset>\n');

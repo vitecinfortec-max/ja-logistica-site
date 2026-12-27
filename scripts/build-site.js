@@ -207,7 +207,7 @@ async function page(file) {
   // Originals stay at their addresses: share images, structured data and links that search engines already know.
   fs.cpSync(source('assets'), path.join(out, 'assets'), {recursive: true});
   for (const file of ['robots.txt', 'sitemap.xml']) fs.copyFileSync(source(file), path.join(out, file));
-  const pages = ['index.html', '404.html', ...fs.readdirSync(source('servicos')).filter(name => name.endsWith('.html')).map(name => 'servicos/' + name)];
+  const pages = ['index.html', '404.html', 'privacidade.html', ...fs.readdirSync(source('servicos')).filter(name => name.endsWith('.html')).map(name => 'servicos/' + name)];
   for (const file of pages) await page(file);
   console.log('Pronto em ' + ((Date.now() - start) / 1000).toFixed(1) + 's: ' + out);
 })().catch(error => { console.error(error); process.exit(1); });

@@ -265,19 +265,11 @@ main picture img { filter: saturate(.92) contrast(1.04); }
   .service-card-copy p { margin-bottom: 0; }
   .service-card-copy .service-more { min-height: 0; margin-top: 10px; padding: 0; border: 0; background: none; font-size: 15px; }
 }
-/* The crop fades out instead of ending in a hard edge; the label keeps a normal text size. */
-.coverage-svg {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to top, transparent, #000 16%);
-  mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to top, transparent, #000 16%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-.coverage-svg[data-view="norte"] {
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 16%); mask-image: linear-gradient(to top, transparent, #000 16%);
-}
+/* The label keeps a normal text size. */
 .coverage-map figcaption { margin-top: 16px; }
 @media (min-width: 1051px) {
   .coverage-svg:not([data-view="norte"]) :is(.coverage-callout, .coverage-callout-title, .coverage-callout-sub) {
-    transform-box: view-box; transform-origin: 484.8px 94.8px; transform: scale(.66);
+    transform-box: view-box; transform-origin: 476px 110px; transform: scale(.66);
   }
 }
 
@@ -640,3 +632,42 @@ picture.logo > source, .services-menu source { display: none; }
 @media (max-width: 760px) { .about-photo img { object-position: 64% 50%; } }
 @media (min-width: 761px) and (max-width: 980px) { .about-photo img { object-position: 84% 50%; } }
 @media (min-width: 1500px) { .about-photo img { object-position: 100% 50%; } }
+
+/* ---------- 55. Coverage: shorter card, same frame in the three views ---------- */
+.coverage-map > .coverage-svg { width: 640px; max-width: 100%; height: auto; max-height: none; aspect-ratio: 2552 / 2728; background: #f5f8f8; }
+.coverage-explorer .coverage-details { min-height: 0; }
+.coverage-explorer .coverage-intro { margin-bottom: 18px; }
+.coverage-copy h2, .coverage-explorer .coverage-intro { text-wrap: balance; }
+@media (min-width: 1051px) {
+  /* The legend goes under the text, so the map alone sets the height of the card. */
+  .coverage-explorer { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 20px 56px; align-items: start; padding-block: 28px; }
+  .coverage-map { display: contents; }
+  .coverage-copy { grid-area: 1 / 1; align-self: center; }
+  .coverage-map > picture, .coverage-map > .coverage-svg { grid-area: 1 / 2 / 3 / 3; }
+  .coverage-map > picture img, .coverage-explorer .coverage-map > .coverage-svg { width: calc(490 * var(--u)); max-height: none; }
+  .coverage-map > figcaption { grid-area: 2 / 1; margin: 0; padding: 0; }
+  .coverage-legend.coverage-nordeste { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .coverage-explorer { gap: 18px; }
+  .coverage-explorer .coverage-details { padding: 14px 16px; }
+  .coverage-map > .coverage-svg { width: calc(100% + 40px); max-width: none; border-radius: 0; }
+}
+/* Room for the longest of the three texts, so changing tabs never moves the page. */
+@media (max-width: 1050px) { #coverageDetailText { min-height: 3.4em; } }
+@media (max-width: 560px) { #coverageDetailText { min-height: 5.1em; } }
+@media (min-width: 1501px) { #coverageDetailText { min-height: 5.1em; } }
+
+/* ---------- 56. Privacy policy page and its links ---------- */
+.quote-privacy a, .footer-bottom a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer-bottom a { display: inline-block; padding: 6px 0; margin-left: 8px; }
+.policy { padding: 64px 0 88px; }
+.policy h1 { margin: 0 0 16px; color: var(--navy); font-size: clamp(34px, 4vw, 52px); line-height: 1.1; }
+.policy-body { max-width: 68ch; }
+.policy h2 { margin: 34px 0 8px; color: var(--navy); font-size: 22px; line-height: 1.3; }
+.policy p, .policy li { color: #3b4b53; font-size: 17px; line-height: 1.7; }
+.policy p { margin: 0 0 12px; }
+.policy ul { margin: 0 0 12px; padding-left: 20px; list-style: disc; }
+.policy a:not(.btn) { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.policy .btn { margin-top: 24px; }
+@media (max-width: 760px) { .policy { padding: 36px 0 56px; } .policy p, .policy li { font-size: 16px; } }
