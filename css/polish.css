@@ -690,3 +690,39 @@ picture.logo > source, .services-menu source { display: none; }
 
 /* ---------- 59. Containers page, quote section: the whole photo, never cropped ---------- */
 .service-planning-visual .service-photo :is(picture:has(img[src*="operacao-scania"]), img[src*="operacao-scania"]) { max-height: none; }
+
+/* ---------- 60. Terminal section: photo carousel in the same frame as the single photo ---------- */
+.terminal-carousel { position: relative; touch-action: pan-y; }
+.terminal-slide { position: absolute; inset: 0; container-type: size; overflow: hidden; opacity: 0; transition: opacity .7s ease; }
+.terminal-slide[hidden] { display: none; }
+.terminal-slide.is-active { z-index: 1; opacity: 1; }
+.terminal-slide picture { display: block; width: 100%; height: 100%; }
+.terminal-slide img { user-select: none; }
+/* Focus of each photo: warehouse end wall, truck at the lower right, the three trucks. */
+.terminal-slide:nth-child(2) img { object-position: 30% 50%; }
+.terminal-slide:nth-child(3) img { object-position: 100% 100%; }
+.terminal-slide:nth-child(4) img { object-position: 90% 50%; }
+/* Tall frame (tablets): all three trucks stay in; above and below, the photo goes on out of focus. */
+@container (max-aspect-ratio: 1.06) {
+  .terminal-slide:nth-child(4) picture { background: url("data:image/webp;base64,UklGRkwBAABXRUJQVlA4IEABAADwDACdASo4AFYAPp1KnEqlpCKhqVkpaLATiWdocFzh7fA8KZqvEvP55QLTtBaGu9Jey8ZIf6JuN4qP6keDlkJxnShN/aj/iZkaWJscYj+luSYqmACgqzyYAi3fMoXEoG/DGv5c8oWUniIf22FbAbcAAP7gTtKo3bWe+ZC8/kdhC0tX+DcjNhyA9TA2w7gHzNADu8RNHNJs1WHKhZvWAS7qbhmucuDFsD8Qt/WcfoVur7fWgeT4yLNOfALK6SBTFmp458vsd/VAzxENxsTd4dV/dUy13yuN3zm73rnsv15p/4/IW0+yNeLA88kZGpanM+LpnXVVrZqN9wRApwOvVsL86Zde+m3FUqu9oJOXFKNC6nbQJQP3Yp+6ikVTt2sl2MJXUtq8q2SvZqd0DC6Qvi7p3S/EfyvDtG9hCUFLAAAAAA==") 50% 50% / cover; }
+  .terminal-slide:nth-child(4) img { inset: auto; top: 50%; left: 0; width: 100%; height: auto; aspect-ratio: 5 / 4; translate: 0 -50%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); }
+  .terminal-slide:nth-child(3) img { object-position: 85% 100%; }
+}
+/* The arrows sit at the sides, just below the trucks of photo 4 and above the truck of photo 3. */
+.terminal-carousel-controls { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.terminal-carousel-controls .terminal-arrow { position: absolute; top: 60%; left: 3px; translate: 0 -50%; }
+.terminal-carousel-controls .terminal-arrow[data-step="1"] { right: 3px; left: auto; }
+.terminal-carousel-controls[hidden] { display: none; }
+.terminal-carousel-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--white); cursor: pointer; pointer-events: auto; }
+.terminal-arrow svg { box-sizing: border-box; width: 34px; height: 34px; padding: 8px; border: 1px solid var(--white-a25); border-radius: 50%; background: var(--c-0a252e-a88); transition: background-color .2s; }
+.terminal-arrow:hover svg { background: var(--c-2e7a87, #2e7a87); }
+.terminal-dots { position: absolute; bottom: 4px; left: 50%; display: flex; translate: -50% 0; }
+.terminal-dots button { width: 32px; }
+.terminal-dots button::after { content: ""; box-sizing: content-box; width: 8px; height: 8px; border: 2px solid var(--c-0a252e-a88); border-radius: 50%; background: var(--c-d7e3e7); transition: background-color .2s, scale .2s; }
+.terminal-dots button[aria-current]::after { background: var(--c-ff9c38); scale: 1.3; }
+.terminal-carousel-controls button:focus-visible { outline: 3px solid var(--c-ffbf7b); outline-offset: -3px; }
+@media (max-width: 760px) { .terminal-slide:nth-child(4) img { object-position: 90% 100%; } }
+@media (min-width: 761px) and (max-width: 980px) { .terminal-carousel-controls .terminal-dots button { width: 28px; } }
+@media (min-width: 1200px) { .terminal-carousel-controls .terminal-arrow { top: 64%; } }
+@media (min-width: 1500px) { .terminal-carousel-controls .terminal-arrow { top: 70%; } }
+@media (prefers-reduced-motion: reduce) { .terminal-slide { transition: none; } }

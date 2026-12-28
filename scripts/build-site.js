@@ -114,7 +114,8 @@ async function logoTag(tag, height) {
     base = 230;
     sizes = attribute(tag, 'sizes') || '(max-width: 1199px) 232px, (max-width: 1560px) 344px, 400px';
   }
-  const result = await logo(file, [base, base * 1.5, base * 2]);
+  // The company logo is up to 387px wide on screen: two larger files keep it sharp on retina displays.
+  const result = await logo(file, [base, base * 1.5, base * 2, ...(height ? [] : [base * 3, base * 3.4])]);
   return '<picture class="logo"><source type="image/avif" srcset="' + result.avif + '" sizes="' + sizes + '">' +
     withAttributes(without(tag, 'src', 'sizes', 'width', 'height'), {src: result.src, srcset: result.webp, sizes, width: result.width, height: result.height}) + '</picture>';
 }
